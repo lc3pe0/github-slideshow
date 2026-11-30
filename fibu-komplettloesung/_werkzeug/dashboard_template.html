@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBU-Dashboard 2026</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f3ee; --surface:#fffdf8; --surface-2:#f0ece3; --ink:#16213a; --ink-2:#5a6072; --rule:#e2ddd2; --grid:#ebe7de;
+  --accent:#a8521c; --s1:#257de0; --s2:#f47230;
+  --ok:#1e6b34; --ok-bg:#e3f1e6; --part:#7a5a00; --part-bg:#f8eecf; --open:#b3261e; --open-bg:#f8e1de;
+  --neg:#b42324; --seg-1:#257de0; --seg-2:#7a5a00; --seg-3:#f47230; --seg-4:#9aa0ad;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111318; --surface:#1a1d24; --surface-2:#222632; --ink:#eceef2; --ink-2:#a3a9b6; --rule:#2c313d; --grid:#262a35;
+    --accent:#e8955a; --s1:#338ced; --s2:#e76624;
+    --ok:#5cc472; --ok-bg:#16301d; --part:#e0b84a; --part-bg:#352b10; --open:#f07a72; --open-bg:#3a1a18;
+    --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#e76624; --seg-4:#6b7180;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111318; --surface:#1a1d24; --surface-2:#222632; --ink:#eceef2; --ink-2:#a3a9b6; --rule:#2c313d; --grid:#262a35;
+  --accent:#e8955a; --s1:#338ced; --s2:#e76624;
+  --ok:#5cc472; --ok-bg:#16301d; --part:#e0b84a; --part-bg:#352b10; --open:#f07a72; --open-bg:#3a1a18;
+  --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#e76624; --seg-4:#6b7180;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+header.top h1{font-size:26px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:2px 0 0;font-size:14px}
+.btn{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--ink-2)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-2);font:inherit;font-weight:600;padding:12px 12px 9px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding:24px 0 64px}
+section.panel{display:none}
+section.panel.on{display:block}
+h2{font-size:20px;margin:0 0 4px;font-weight:650}
+h3{font-size:16px;margin:0 0 6px;font-weight:650}
+.lead{color:var(--ink-2);margin:0 0 16px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt{margin-top:16px}.mt2{margin-top:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:24px;align-items:center}
+.hero .big{font-size:54px;font-weight:650;line-height:1.05;color:var(--neg);letter-spacing:-.02em}
+.kpi .l{color:var(--ink-2);font-size:13px}
+.kpi .v{font-size:24px;font-weight:650;line-height:1.2}
+.kpi .n{color:var(--ink-2);font-size:12px}
+.kpi .v.neg{color:var(--neg)}
+.seg{display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden;margin:10px 0 8px}
+.seg div{height:100%;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{position:relative;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto}
+.axis text,.lbl{fill:var(--ink-2);font-size:12px;font-variant-numeric:tabular-nums}
+.vlbl{fill:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;padding:6px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s;z-index:3}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-top:8px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--ink-2);font-size:13px;background:var(--surface-2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:650;border-top:2px solid var(--ink-2)}
+.st{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.st::before{margin-right:4px}
+.st-ok{color:var(--ok);background:var(--ok-bg)}.st-ok::before{content:"✓"}
+.st-part{color:var(--part);background:var(--part-bg)}.st-part::before{content:"◐"}
+.st-open{color:var(--open);background:var(--open-bg)}.st-open::before{content:"●"}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.find{border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin-bottom:10px}
+.find summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;color:var(--ink);font-size:15px;margin:0}
+.find summary::-webkit-details-marker{display:none}
+.find .t{font-weight:650}
+.find .d{color:var(--ink-2);font-size:13px}
+.find .e{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.find .body{padding:0 16px 14px;border-top:1px solid var(--rule)}
+.umg{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--surface-2);font-size:14px}
+.btn-s{font-size:13px;padding:3px 10px;margin-left:6px}
+.good li{margin-bottom:6px}
+.sev{font-size:12px;font-weight:650;border-radius:999px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.sev-crit{color:var(--open)}.sev-ser{color:var(--accent)}.sev-warn{color:var(--part)}
+.doc{max-width:900px}
+.doc h1,.doc h2{font-size:22px;margin:22px 0 8px}
+.doc h3{font-size:18px;margin:20px 0 6px}
+.doc h4,.doc h5{font-size:15px;margin:16px 0 4px}
+.doc p,.doc li{max-width:820px}
+.doc blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0}
+.doc code{background:var(--surface-2);padding:1px 5px;border-radius:4px;font-size:13px}
+.doc pre{background:var(--surface-2);padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+.doc hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.doc a,.lead a{color:var(--s1)}
+.docs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
+.doclist button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--ink-2);font:inherit;padding:8px 12px;cursor:pointer}
+.doclist button[aria-current="true"]{color:var(--ink);border-left-color:var(--accent);background:var(--surface);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters input,.filters select{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
+.filters input{flex:1;min-width:200px}
+.filters select{max-width:100%;min-width:0}
+@media (max-width:860px){.filters select{flex:1 1 140px}}
+.jt tbody tr.first td{border-top:2px solid var(--rule)}
+.jt tbody tr{cursor:pointer}
+.jt tbody tr:hover td{background:var(--surface-2)}
+.jt td.why{color:var(--ink-2);font-size:13px;background:var(--surface-2);white-space:normal}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.step .n{font-size:22px;font-weight:700;color:var(--accent)}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.ev .k{font-size:28px;font-weight:700;color:var(--accent);line-height:1.1}
+footer{color:var(--ink-2);font-size:12px;padding:24px 0}
+@media (max-width:860px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.g2,.hero,.docs{grid-template-columns:minmax(0,1fr)}
+  .hero .big{font-size:42px}
+  .find summary{grid-template-columns:minmax(0,1fr)}
+}
+@media print{nav.tabs,.btn,.filters,.chips{display:none}section.panel{display:block;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>FIBU 2026 · Muster zu Testzwecken GmbH</h1>
+    <p class="sub">Küchen- und Möbelschreinerei · 271 Belege · vorläufige Buchführung, Stand 30.11.2026 · Workshop DHBW Villingen-Schwenningen</p>
+  </div>
+  <button class="btn" id="themeBtn" type="button">Hell / Dunkel</button>
+</header>
+</div>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<div class="wrap"><main>
+
+<!-- ÜBERBLICK -->
+<section class="panel" id="p-ueberblick" data-tab="Überblick">
+  <div class="card hero">
+    <div>
+      <div class="muted small">Vorläufiges Ergebnis 2026</div>
+      <div class="big" id="heroVal"></div>
+      <p class="muted" style="margin:8px 0 0">Erst nachdem wir 147 Rechnungskopien erkannt und ausgebucht haben. Ungeprüft wären es <strong>−95.460,92 €</strong> gewesen.</p>
+    </div>
+    <div class="grid g4" id="kpis"></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card">
+      <h3>Belegstatus: alle 271 Belege im Journal</h3>
+      <div class="seg" id="seg" role="img" aria-label="Belegstatus"></div>
+      <div class="legend" id="segLegend"></div>
+    </div>
+    <div class="card">
+      <h3>Ungeprüft gegenüber geprüft</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Größe</th><th class="n">ungeprüft</th><th class="n">nach Prüfung</th></tr></thead>
+        <tbody id="vorNach"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="grid g3 mt">
+    <div class="card"><h3>Erst verstehen, dann buchen</h3><p class="muted small" style="margin:0">Die Prüfung vor der Buchung hat den ausgewiesenen Verlust halbiert: 147 der 271 Belege sind Kopien mit verschobenem Datum.</p></div>
+    <div class="card"><h3>Jede Zahl ist zurückführbar</h3><p class="muted small" style="margin:0">285 Buchungssätze, jeder ausgeglichen; jede Zeile mit Regel, Begründung und Belegdatei – siehe Tab „Journal“.</p></div>
+    <div class="card"><h3>Offene Fragen sind Ergebnis</h3><p class="muted small" style="margin:0">Jede Unsicherheit dokumentiert und entschieden, selbst geprüft oder an den Mandanten gerichtet – siehe Tab „Offene Fragen“.</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card good"><h3>Was gut lief</h3><ul class="muted small" style="margin:0;padding-left:18px">
+      <li><strong>Sichtung vor Buchung:</strong> Die Kopien wurden gefunden, bevor eine falsche Zahl gemeldet wurde.</li>
+      <li><strong>Selbstprüfendes Buchungsskript:</strong> Soll = Haben je Satz, jeder Beleg im Journal – automatisch bei jedem Lauf.</li>
+      <li><strong>Laufende Fragenliste:</strong> Keine Annahme blieb unsichtbar; zwei eigene Fehler wurden so gefunden und korrigiert.</li>
+      <li><strong>Prüfung am Original:</strong> AfA-Tabelle beim BMF und 11 Normen am Gesetzeswortlaut statt aus dem Gedächtnis.</li>
+      <li><strong>13 statt 7 Auffälligkeiten</strong>, jede mit Beleg, Norm, Betrag und Bitte an den Mandanten.</li>
+    </ul></div>
+    <div class="card good"><h3>Was wir anders machen würden</h3><ul class="muted small" style="margin:0;padding-left:18px">
+      <li><strong>Dubletten breiter suchen:</strong> von Anfang an „Aussteller + Nummer“ und Feldvergleich, nicht nur Datei und Datum.</li>
+      <li><strong>KI-Aussagen sofort nachzählen:</strong> Pauschale Begründungen („alle laufen rückwärts“) je Beleg prüfen lassen.</li>
+      <li><strong>Quellen früher prüfen:</strong> Nutzungsdauer und Kontenzuordnung vor dem ersten Buchungslauf verifizieren.</li>
+      <li><strong>Unterlagen früh anfordern:</strong> Kontoauszüge und Inventur hätten die größten offenen Punkte geschlossen.</li>
+    </ul></div>
+  </div>
+  <div class="card mt"><h3>Schnellzugriff</h3><div class="chips" style="margin:6px 0 0" id="quick"></div></div>
+</section>
+
+<!-- ZAHLEN -->
+<section class="panel" id="p-zahlen" data-tab="Zahlen">
+  <h2>Verkauf und Materialeinkauf je Monat</h2>
+  <p class="lead">Nettobeträge. Januar bis März bringen 73 % des Umsatzes und 88 % des Einkaufs; Juni, September und Dezember sind ohne Beleg.</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--s1)"></i>Verkauf (Erlöse)</span><span><i style="background:var(--s2)"></i>Materialeinkauf</span></div>
+    <div class="chart" id="cMonth"></div>
+    <details><summary>Als Tabelle anzeigen</summary><div class="tw" id="tMonth"></div></details>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>GuV nach § 275 Abs. 2 HGB</h3><div class="tw"><table id="guv"></table></div></div>
+    <div class="card"><h3>Bilanz zum 31.12.2026 (Kür)</h3><div class="tw"><table id="bilanz"></table></div><p class="muted small">Annahme: keine Zahlungen gebucht (Kontoauszüge fehlen). Fehlbetrag nach § 268 Abs. 3 HGB.</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Wofür das Geld ausgegeben wurde</h3><div class="chart" id="cCost"></div></div>
+    <div class="card"><h3>Summen- und Saldenliste</h3><div class="tw"><table id="salden"></table></div></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Kunden (Umsatz netto)</h3><div class="chart" id="cKunden"></div></div>
+    <div class="card"><h3>Lieferanten (Einkauf netto)</h3><div class="chart" id="cLief"></div></div>
+  </div>
+</section>
+
+<!-- KOPIEN -->
+<section class="panel" id="p-kopien" data-tab="Kopien-Befund">
+  <h2>147 Belege sind Kopien – nicht nur doppelte Nummern</h2>
+  <p class="lead">49 Rechnungsnummern kommen je viermal vor (22 eigene, 27 von Lieferanten). Die Frage war: Nachbestellungen mit doppelter Nummer oder dieselben Rechnungen? Vier unabhängige Prüfungen:</p>
+  <div class="grid g4">
+    <div class="card ev"><div class="k">49 / 49</div><h3>Feldvergleich</h3><p class="muted small" style="margin:0">Gruppen bytegleich bis auf Rechnungs-, Liefer- und Fälligkeitsdatum – inklusive Tippfehlern und Cent-Rundungen.</p></div>
+    <div class="card ev"><div class="k">+3 / +6 / +9</div><h3>Datumsmuster</h3><p class="muted small" style="margin:0">Monate Verschiebung, starr. Bei zwei Kopien wurde die Fälligkeit nicht mitgeändert (A11).</p></div>
+    <div class="card ev"><div class="k">139 / 147</div><h3>Nummernkreis</h3><p class="muted small" style="margin:0">Nummern laufen rückwärts: Im März war man bei 03085, die April-Kopie trägt wieder 03046.</p></div>
+    <div class="card ev"><div class="k">52</div><h3>Lückenloser Kreis</h3><p class="muted small" style="margin:0">Echte Ausgangsrechnungen 20JJ03046–03097 ohne Lücke – kein Platz für 66 weitere.</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Wie gebucht</h3><p class="muted" style="margin:0">Regel <code>AR-KOPIE</code> / <code>ER-KOPIE</code>: Nullbuchung mit Verweis auf die Originaldatei, Status „beanstandet“. Jeder Beleg bleibt im Journal auffindbar (Belegprinzip), ohne Ergebnis oder Umsatzsteuer zu verfälschen. Entscheidung N2 des Auftraggebers.</p></div>
+    <div class="card"><h3>Restrisiko</h3><p class="muted" style="margin:0">Wurden die 66 eigenen Kopien an Kunden verschickt, schuldet die GmbH die ausgewiesene Steuer trotzdem: bis zu <strong>8.852,25 €</strong> nach § 14c Abs. 2 UStG. Aus der Erstattung würde dann eine Zahllast von 3.706,41 €.</p></div>
+  </div>
+  <div class="card mt"><h3>Kopien je Aussteller</h3><div class="chart" id="cKopien"></div><p class="muted small">Zählung aus dem Journal (Regeln AR-KOPIE / ER-KOPIE).</p></div>
+</section>
+
+<!-- AUFFÄLLIGKEITEN -->
+<section class="panel" id="p-befunde" data-tab="Auffälligkeiten">
+  <h2>13 Auffälligkeiten</h2>
+  <p class="lead">Je Befund: was aufgefallen ist, warum es ein Problem ist, was es in Euro bedeutet und was wir vom Mandanten brauchen – aufklappen für den Text aus dem Mandantenschreiben.</p>
+  <div class="chips" id="sevChips"></div>
+  <div id="finds"></div>
+</section>
+
+<!-- OFFENE FRAGEN -->
+<section class="panel" id="p-fragen" data-tab="Offene Fragen">
+  <h2>Offene Fragen – wie wir damit umgegangen sind</h2>
+  <p class="lead">Grundsatz: fragen, nicht raten. Jede Unsicherheit wurde notiert und auf einem von drei Wegen aufgelöst – Entscheidung des Auftraggebers, eigene Prüfung in Dokumenten und Quellen, oder Rückfrage an den Mandanten. Antwort, Begründung und Datum stehen im Verlauf.</p>
+  <div class="grid g4" id="qStats"></div>
+  <div class="chips mt" id="qChips"></div>
+  <div id="qBody" class="doc" style="max-width:none"></div>
+</section>
+
+<!-- JOURNAL -->
+<section class="panel" id="p-journal" data-tab="Journal">
+  <h2>Buchungsjournal</h2>
+  <p class="lead">Alle Zeilen aus <code>journal.csv</code>. Suchen nach Belegnummer, Text, Konto oder Begründung; Zeile anklicken zeigt die Begründung.</p>
+  <div class="filters">
+    <input id="jq" type="search" placeholder="Suche: z. B. 27476, Kopierer, § 14c …" aria-label="Journal durchsuchen">
+    <select id="jStatus" aria-label="Status"><option value="">Alle Status</option></select>
+    <select id="jRegel" aria-label="Regel"><option value="">Alle Regeln</option></select>
+    <select id="jKonto" aria-label="Konto"><option value="">Alle Konten</option></select>
+    <select id="jPS" aria-label="Anzahl je Seite"><option value="40">40 je Seite</option><option value="100">100 je Seite</option><option value="100000">Alle Buchungen</option></select>
+    <button class="btn" id="jReset" type="button">Zurücksetzen</button>
+  </div>
+  <div class="muted small" id="jInfo"></div>
+  <div class="tw"><table class="jt"><thead><tr><th>Nr.</th><th>Datum</th><th>Beleg-Nr.</th><th>Konto</th><th class="n">Soll</th><th class="n">Haben</th><th>Buchungstext</th><th>Regel</th><th>Status</th></tr></thead><tbody id="jBody"></tbody></table></div>
+  <div class="pager"><button class="btn" id="jPrev" type="button">Zurück</button><span id="jPage"></span><button class="btn" id="jNext" type="button">Weiter</button></div>
+</section>
+
+<!-- VORGEHEN -->
+<section class="panel" id="p-vorgehen" data-tab="Vorgehen &amp; KI">
+  <h2>Vorgehen in sechs Schritten</h2>
+  <div class="grid g3 mt">
+    <div class="card step"><div class="n">1 · Werkzeuge</div><p class="muted small" style="margin:4px 0 0">Fach-Skills über den Skill-Finder gesucht und gelesen: Buchungsprüfung, E-Rechnung, GuV nach § 275 HGB, Diagramme.</p></div>
+    <div class="card step"><div class="n">2 · Sichtung</div><p class="muted small" style="margin:4px 0 0">269 XRechnungen maschinell gelesen: Steuersätze, Zeitraum, Rechenprobe je Beleg – noch ohne zu buchen.</p></div>
+    <div class="card step"><div class="n">3 · Regelwerk</div><p class="muted small" style="margin:4px 0 0">Kontierung schriftlich festgelegt, jede Regel mit ID und Rechtsnorm (Dokument „Regelwerk“).</p></div>
+    <div class="card step"><div class="n">4 · Buchen</div><p class="muted small" style="margin:4px 0 0">Skript bucht nach Regelwerk und prüft sich selbst: Soll = Haben je Satz, jeder Beleg im Journal.</p></div>
+    <div class="card step"><div class="n">5 · Prüfen</div><p class="muted small" style="margin:4px 0 0">Stichproben von Hand, Dubletten, Preise je Artikel, Datumsfelder, PDFs vollständig, Gesetze am Wortlaut.</p></div>
+    <div class="card step"><div class="n">6 · Auswerten</div><p class="muted small" style="margin:4px 0 0">GuV, Kennzahlen, Grafik, Mandantenschreiben, Bilanz, Präsentation, dieses Dashboard.</p></div>
+  </div>
+  <div class="grid g2 mt2">
+    <div class="card"><h3>Die KI</h3><ul class="muted small" style="margin:0;padding-left:18px"><li>269 XRechnungen auslesen und rechnerisch prüfen</li><li>Buchungen nach Regelwerk erzeugen, Soll = Haben prüfen</li><li>Kopien, Preis- und Datumsabweichungen finden</li><li>Gesetze und AfA-Tabelle am Original nachlesen</li><li>GuV, Kennzahlen, Grafiken, Textentwürfe</li></ul></div>
+    <div class="card"><h3>Wir</h3><ul class="muted small" style="margin:0;padding-left:18px"><li>Regelwerk und Statuslogik freigeben</li><li>Entscheiden: Kopien ausbuchen, Zählweise, Vorsteuer-Linie</li><li>Stichproben selbst nachrechnen</li><li>Fachlich würdigen: vGA, § 14c UStG, § 49 GmbHG</li><li>Verantwortung für jede Buchungszeile</li></ul></div>
+  </div>
+  <h2 class="mt2">Wo die KI uns in die Irre geführt hätte</h2>
+  <div class="grid g2 mt">
+    <div class="card"><h3>„Bürobedarf“ ist nicht Bürobedarf</h3><p class="muted small" style="margin:0">Lieferant und Konto 4930 legen die Buchung nahe. Erst die GWG-Grenze von 800 € netto zeigt: Die Kopierer gehören ins Anlagevermögen (0490) und werden über 7 Jahre abgeschrieben (AfA-Tabelle AV 6.14.10).</p></div>
+    <div class="card"><h3>Die einfache Dublettenprüfung findet nichts</h3><p class="muted small" style="margin:0">Gleiche Datei, gleiches Datum: keine Treffer. Erst „gleicher Aussteller und gleiche Nummer“ und danach der Feldvergleich decken die 147 Kopien auf.</p></div>
+    <div class="card"><h3>Pauschale Behauptung im Journal</h3><p class="muted small" style="margin:0">Die KI schrieb in jede Kopie „Nummer läuft rückwärts“. Nachgezählt stimmte das nur für 139 von 147. Seitdem wird es je Beleg geprüft.</p></div>
+    <div class="card"><h3>Annahmen aus dem Gedächtnis</h3><p class="muted small" style="margin:0">Nutzungsdauer, Kautionskonto, Bilanzausweis: plausibel formuliert, aber ungeprüft. Die Fragenliste machte sie sichtbar; die Quellenprüfung korrigierte zwei davon (Konto 1700, § 268 Abs. 3 HGB).</p></div>
+  </div>
+  <div class="card mt2"><h3>Genutzte Skills</h3>
+    <div class="tw"><table><thead><tr><th>Skill</th><th>Quelle</th><th>Wofür</th></tr></thead><tbody>
+      <tr><td>journal-entry-prep</td><td>anthropics/knowledge-work-plugins</td><td>Prüfliste je Buchung: Soll = Haben, Dubletten, Periode, Aktivierung</td></tr>
+      <tr><td>financial-statements, reconciliation</td><td>anthropics/knowledge-work-plugins</td><td>Abstimmung Journal ↔ GuV ↔ USt, Stichprobenlogik</td></tr>
+      <tr><td>germany-einvoice</td><td>openaccountants</td><td>XRechnung-Felder, §§ 14, 14a UStG vor Vorsteuerabzug</td></tr>
+      <tr><td>germany-bookkeeping</td><td>openaccountants</td><td>GWG-Grenzen, §§ 146, 147 AO</td></tr>
+      <tr><td>germany-financial-statements, germany-vat-return</td><td>openaccountants</td><td>GuV-Gliederung § 275 HGB, Zahllast</td></tr>
+      <tr><td>dataviz</td><td>eingebaut</td><td>Diagrammform, CVD-geprüfte Palette, Tabellenansicht</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- DOKUMENTE -->
+<section class="panel" id="p-docs" data-tab="Dokumente">
+  <div class="docs">
+    <div class="doclist" id="docList"></div>
+    <div class="card doc" id="docView"></div>
+  </div>
+</section>
+
+</main>
+<footer>Vorläufige Buchführung ohne Kontoauszüge, Inventur und Lohnunterlagen · Alle Daten aus den Abgabedateien in <code>fibu-komplettloesung/</code> · erstellt mit <code>_werkzeug/build_dashboard.py</code></footer>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const Z = D.z;
+const num = s => parseFloat(String(s).replace(/\./g,'').replace(',', '.'));
+const n = s => parseFloat(s);
+const eur = (v,d=2) => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const k = v => Math.abs(v)>=1000 ? (v/1000).toLocaleString('de-DE',{maximumFractionDigits:1})+' Tsd.' : Math.round(v).toLocaleString('de-DE');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a={},p){const e=document.createElementNS(NS,t);for(const[x,y]of Object.entries(a))e.setAttribute(x,y);if(p)p.appendChild(e);return e;}
+function tipFor(box){const t=document.createElement('div');t.className='tip';box.appendChild(t);return{show(h,x,y){t.innerHTML=h;t.style.left=x+'px';t.style.top=y+'px';t.style.opacity=1},hide(){t.style.opacity=0}};}
+function barPath(x,y,w,h,r,hor){if(h<=0||w<=0)return'';r=Math.min(r,hor?h/2:w/2,hor?w:h);
+  return hor?`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`
+            :`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;}
+
+/* ---------- Tabs ---------- */
+const panels=[...document.querySelectorAll('section.panel')];
+const tabs=document.getElementById('tabs');
+panels.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=p.dataset.tab.replace('&amp;','&');b.dataset.id=p.id;b.addEventListener('click',()=>show(p.id));tabs.appendChild(b);});
+function show(id){panels.forEach(p=>p.classList.toggle('on',p.id===id));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));try{history.replaceState(null,'','#'+id.slice(2))}catch(e){}window.scrollTo({top:0});}
+const start='p-'+(location.hash.slice(1)||'ueberblick');show(document.getElementById(start)?start:'p-ueberblick');
+
+/* ---------- Überblick ---------- */
+document.getElementById('heroVal').textContent=eur(n(Z.ergebnis));
+const kp=[['Umsatzerlöse',eur(n(Z.umsatz),0),'Konto 8400'],['Material',eur(n(Z.material),0),'Konto 3400'],
+ ['Vorsteuer',eur(n(Z.vorsteuer),0),'Konto 1576'],['Umsatzsteuer',eur(n(Z.ust),0),'Konto 1776'],
+ ['USt-Zahllast',eur(n(Z.zahllast),0),'Erstattungsanspruch'],['Belege gebucht',Z.belege_erfolgswirksam+' / '+Z.belege,'mit Buchungswirkung'],
+ ['Beanstandet',String(Z.belege_status.beanstandet),'davon 147 Kopien'],['Auffälligkeiten',String(D.findings.length),'A1–A13']];
+document.getElementById('kpis').innerHTML=kp.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="n">${x[2]}</div></div>`).join('');
+const st=Z.belege_status, segs=[['gebucht, abschließend',st.gebucht,'var(--seg-1)'],['offen (Rückfrage)',st.offen,'var(--seg-2)'],['unter Vorbehalt gebucht',st.beanstandet-147,'var(--seg-3)'],['Kopien, Nullbuchung',147,'var(--seg-4)']];
+document.getElementById('seg').innerHTML=segs.map(s=>`<div style="flex:${s[1]};background:${s[2]}" title="${s[0]}: ${s[1]}">${s[1]>=10?s[1]:''}</div>`).join('');
+document.getElementById('segLegend').innerHTML=segs.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]}: <strong>${s[1]}</strong></span>`).join('');
+const vn=[['Umsatzerlöse',91860.58,n(Z.umsatz)],['Materialaufwand',165564.29,n(Z.material)],['USt-Zahllast',-14691.21,n(Z.zahllast)],['Ergebnis',-95460.92,n(Z.ergebnis)],['Eigenkapital',-55460.92,40000+n(Z.ergebnis)]];
+document.getElementById('vorNach').innerHTML=vn.map(r=>`<tr><td>${r[0]}</td><td class="n muted">${eur(r[1])}</td><td class="n"><strong>${eur(r[2])}</strong></td></tr>`).join('');
+
+(function(){const q=document.getElementById('quick');[['Alle 285 Buchungssätze','p-journal'],['13 Auffälligkeiten','p-befunde'],['Kopien-Befund','p-kopien'],['Offene Fragen','p-fragen'],['GuV &amp; Bilanz','p-zahlen'],['Mandantenschreiben','p-docs']].forEach(([l,id])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.innerHTML=l+' →';b.addEventListener('click',()=>show(id));q.appendChild(b);});})();
+/* ---------- Zahlen ---------- */
+(function(){
+  const box=document.getElementById('cMonth'),tip=tipFor(box);
+  const M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const rows=Object.keys(Z.monate).sort().map((m,i)=>({m:M[i],u:n(Z.monate[m].umsatz),a:n(Z.monate[m].material)}));
+  const W=960,H=300,L=56,R=8,T=16,B=28,ih=H-T-B,iw=W-L-R,max=Math.ceil(Math.max(...rows.flatMap(r=>[r.u,r.a]))/5000)*5000;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Verkauf und Materialeinkauf je Monat'},box);const g=el('g',{class:'axis'},svg);
+  for(let v=0;v<=max;v+=5000){const y=T+ih-ih*v/max;el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--grid)'},g);el('text',{x:L-8,y:y+4,'text-anchor':'end'},g).textContent=k(v);}
+  const slot=iw/12,bw=Math.min(22,(slot-14)/2);
+  rows.forEach((r,i)=>{const cx=L+slot*i+slot/2;el('text',{x:cx,y:H-8,'text-anchor':'middle'},g).textContent=r.m;
+    if(!r.u&&!r.a)el('text',{x:cx,y:T+ih-8,'text-anchor':'middle',class:'lbl'},svg).textContent='–';
+    [[r.u,'var(--s1)',-bw-1],[r.a,'var(--s2)',1]].forEach(([v,c,dx])=>{const h=ih*v/max;if(h>0)el('path',{d:barPath(cx+dx,T+ih-h,bw,h,4,false),fill:c},svg);});
+    const hit=el('rect',{x:cx-slot/2,y:T,width:slot,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',()=>{const s=svg.getBoundingClientRect().width/W;tip.show(`<b>${r.m} 2026</b><br>Verkauf ${eur(r.u)}<br>Einkauf ${eur(r.a)}`,cx*s,(T+20)*s)});hit.addEventListener('mouseleave',tip.hide);});
+  el('line',{x1:L,x2:W-R,y1:T+ih,y2:T+ih,stroke:'var(--ink-2)'},svg);
+  document.getElementById('tMonth').innerHTML='<table><thead><tr><th>Monat</th><th class="n">Verkauf</th><th class="n">Einkauf</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r.m}</td><td class="n">${eur(r.u)}</td><td class="n">${eur(r.a)}</td></tr>`).join('')+'</tbody></table>';
+})();
+function hbars(id,items,unit){
+  const box=document.getElementById(id),tip=tipFor(box),W=560,rowH=30,L=200,R=90,H=items.length*rowH+4,max=Math.max(...items.map(i=>i[1]));
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':id},box);
+  items.forEach(([name,v],i)=>{const y=2+i*rowH,w=(W-L-R)*v/max;
+    el('text',{x:L-8,y:y+rowH/2+4,'text-anchor':'end',class:'lbl'},svg).textContent=name.length>28?name.slice(0,27)+'…':name;
+    el('path',{d:barPath(L,y+7,Math.max(w,2),16,4,true),fill:'var(--s1)'},svg);
+    el('text',{x:L+Math.max(w,2)+6,y:y+rowH/2+4,class:'vlbl'},svg).textContent=unit?unit(v):k(v)+' €';
+    const hit=el('rect',{x:0,y,width:W,height:rowH,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',()=>{const s=svg.getBoundingClientRect().width/W;tip.show(`<b>${esc(name)}</b><br>${unit?unit(v):eur(v)}`,(L+w/2)*s,(y+4)*s)});hit.addEventListener('mouseleave',tip.hide);});
+  el('line',{x1:L,x2:L,y1:0,y2:H,stroke:'var(--ink-2)'},svg);
+}
+const A=Z.aufwand;
+hbars('cCost',[['Material (3400)',n(A['3400'])],['Miete Wohnung (4210)',n(A['4210'])],['Grundsteuer (4340)',n(A['4340'])],['Straßenreinigung, Müll (4980)',n(A['4980'])],['Abschreibung (4830)',n(A['4830'])],['Kraftstoff (4530)',n(A['4530'])]]);
+const topN=(o,c)=>{const e=Object.entries(o).map(([a,b])=>[a,n(b)]);const h=e.slice(0,c),r=e.slice(c).reduce((s,x)=>s+x[1],0);if(r>0)h.push([`Übrige (${e.length-c})`,r]);return h;};
+hbars("cKunden",topN(Z.kunden,8));hbars("cLief",topN(Z.lieferanten,8));
+(function(){
+  const u=n(Z.umsatz),m=n(A['3400']),afa=n(A['4830']),sba=n(A['4210'])+n(A['4530'])+n(A['4980']),eS=u-m-afa-sba,sst=n(A['4340']);
+  const rows=[['1.','Umsatzerlöse',u],['5a.','Materialaufwand',-m],['7a.','Abschreibungen',-afa],['8.','Sonstige betriebliche Aufwendungen',-sba],['15.','Ergebnis nach Steuern',eS,1],['16.','Sonstige Steuern',-sst],['17.','Jahresfehlbetrag (vorläufig)',eS-sst,1]];
+  document.getElementById('guv').innerHTML='<thead><tr><th>Nr.</th><th>Posten</th><th class="n">EUR</th></tr></thead><tbody>'+rows.map(r=>`<tr class="${r[3]?'sum':''}"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${eur(r[2])}</td></tr>`).join('')+'</tbody>';
+  const S=Z.salden,erg=n(Z.ergebnis),fb=-(40000+erg);
+  const ak=[['Betriebs- und Geschäftsausstattung (0490)',n(S['0490'])],['Forderungen aus L+L (1400)',n(S['1400'])],['Kaution (1500)',n(S['1500'])],['USt-Erstattungsanspruch',n(Z.vorsteuer)-n(Z.ust)],['Vorsteuer zurückgestellt (1548)',n(S['1548'])],['Bank (1200)',40000],['Nicht durch EK gedeckter Fehlbetrag',fb>0?fb:0]];
+  const pa=[['Gezeichnetes Kapital',25000],['Gewinnvortrag',15000],['Jahresfehlbetrag',erg],['Fehlbetrag (§ 268 Abs. 3)',fb>0?fb:0],['Verbindlichkeiten aus L+L (1600)',-n(S['1600'])],['Sonstige Verbindlichkeiten (1700)',-n(S['1700']||0)]];
+  const sa=ak.reduce((s,x)=>s+x[1],0),sp=pa.reduce((s,x)=>s+x[1],0);
+  document.getElementById('bilanz').innerHTML='<thead><tr><th>Aktiva</th><th class="n">EUR</th></tr></thead><tbody>'+ak.map(r=>`<tr><td>${r[0]}</td><td class="n">${eur(r[1])}</td></tr>`).join('')+`<tr class="sum"><td>Summe Aktiva</td><td class="n">${eur(sa)}</td></tr></tbody><thead><tr><th>Passiva</th><th class="n">EUR</th></tr></thead><tbody>`+pa.map(r=>`<tr><td>${r[0]}</td><td class="n">${eur(r[1])}</td></tr>`).join('')+`<tr class="sum"><td>Summe Passiva</td><td class="n">${eur(sp)}</td></tr></tbody>`;
+  const names={};D.journal.forEach(r=>names[r[4]]=r[5]);
+  const sl=Object.entries(S).map(([kto,v])=>[kto,names[kto]||'',n(v)]);
+  document.getElementById('salden').innerHTML='<thead><tr><th>Konto</th><th>Bezeichnung</th><th class="n">Soll-Saldo</th><th class="n">Haben-Saldo</th></tr></thead><tbody>'+sl.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${r[2]>0?eur(r[2]):''}</td><td class="n">${r[2]<0?eur(-r[2]):''}</td></tr>`).join('')+`<tr class="sum"><td></td><td>Summe</td><td class="n">${eur(sl.filter(r=>r[2]>0).reduce((s,r)=>s+r[2],0))}</td><td class="n">${eur(-sl.filter(r=>r[2]<0).reduce((s,r)=>s+r[2],0))}</td></tr></tbody>`;
+})();
+
+/* ---------- Kopien je Aussteller ---------- */
+(function(){const c={};const seen=new Set();D.journal.forEach(r=>{if(!/KOPIE/.test(r[9])||seen.has(r[0]))return;seen.add(r[0]);const t=r[8].replace(/^(AR|ER) \S+ /,'').replace(/ – Kopie.*$/,'');const key=r[9]==='AR-KOPIE'?'Eigene Ausgangsrechnungen':t;c[key]=(c[key]||0)+1;});
+  hbars('cKopien',Object.entries(c).sort((a,b)=>b[1]-a[1]),v=>v+' Kopien');})();
+
+/* ---------- Auffälligkeiten ---------- */
+const SEV={crit:['sev-crit','▲ Dringend'],ser:['sev-ser','● Wichtig'],warn:['sev-warn','◆ Prüfen']};
+const order=f=>parseInt(f.nr.slice(1));
+const fs=[...D.findings].sort((a,b)=>order(a)-order(b));
+let sevF='';
+const UMGANG={
+ A1:['Gebucht unter Vorbehalt: 12 × 1.660 € Miete (4210), Kaution 1500 an 1700. Vertrag ganz gelesen – unsigniert, undatiert. Rückfrage zur Nutzung.','DB-MIETE',''],
+ A2:['Inhaltlich geprüft (Feldvergleich, Datumsmuster, Nummernkreis) → 81 Kopien als Nullbuchung, keine Vorsteuer. Entscheidung N2.','ER-KOPIE',''],
+ A3:['66 Kopien als Nullbuchung, kein Umsatz. § 14c-Risiko dokumentiert, Rückfrage zum Versand.','AR-KOPIE',''],
+ A4:['Nicht buchbar ohne Inventur – als offener Vorgang B3 geführt, Wirkung in Analyse und Bilanz erläutert.','',''],
+ A5:['DATEV-Belegnummern geprüft: 4 IDs fehlen bei den AR. Vollständigkeit beim Mandanten angefragt.','',''],
+ A6:['Nicht als Bürobedarf/GWG, sondern aktiviert (0490) und über 7 Jahre abgeschrieben – Nutzungsdauer in der amtlichen AfA-Tabelle geprüft.','ER-ANL',''],
+ A7:['Gebucht unter Vorbehalt (4340/4980); PLZ, Vorwahl und Eigentum als Ungereimtheiten dokumentiert.','DB-GRST',''],
+ A8:['Aufwand gebucht, Vorsteuer auf neues Konto 1548 zurückgestellt bis zur Berichtigung (§ 31 Abs. 5 UStDV).','ER-MAT-EMPF',''],
+ A9:['Gebucht mit Status „offen“, Rückfrage zum Fahrzeug.','ER-KFZ',''],
+ A10:['Gebucht mit Status „offen“; Preisvergleich über alle Artikel durchgeführt.','ER-MAT-PREIS',''],
+ A11:['Als Indiz für die Kopien gewertet; beide Belege sind Nullbuchungen.','','Fälligkeit'],
+ A12:['Bilanz mit Fehlbetrag nach § 268 Abs. 3 HGB; Hinweis auf § 49 Abs. 3 GmbHG im Mandantenschreiben.','',''],
+ A13:['Rechnungsbetrag gebucht; Hinweis an den Mandanten zum Rechnungsprogramm.','','']};
+function drawFinds(){document.getElementById('finds').innerHTML=fs.filter(f=>!sevF||f.lv===sevF).map(f=>`<details class="find"><summary><span class="sev ${SEV[f.lv][0]}">${SEV[f.lv][1]}</span><div><div class="t">${esc(f.t)}</div><div class="d">${esc(f.d)}</div></div><div class="e">${esc(f.e)}</div></summary><div class="body"><div class="umg"><strong>Wie wir damit umgegangen sind:</strong> ${esc((UMGANG[f.nr]||[''])[0])}${(UMGANG[f.nr]||[])[1]||(UMGANG[f.nr]||[])[2]?` <button class="btn btn-s" type="button" data-r="${UMGANG[f.nr][1]}" data-t="${UMGANG[f.nr][2]}">Buchungen im Journal anzeigen →</button>`:''}</div><div class="doc">${f.detail||''}</div></div></details>`).join('');}
+document.getElementById('finds').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)jumpJournal(b.dataset.r,b.dataset.t);});
+(function(){const c=document.getElementById('sevChips');[['','Alle'],['crit','▲ Dringend'],['ser','● Wichtig'],['warn','◆ Prüfen']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l+' ('+(v?fs.filter(f=>f.lv===v).length:fs.length)+')';b.setAttribute('aria-pressed',v===sevF);b.addEventListener('click',()=>{sevF=v;[...c.children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawFinds();});c.appendChild(b);});drawFinds();})();
+
+/* ---------- Offene Fragen ---------- */
+(function(){
+  const F=D.fragen,body=document.getElementById('qBody');
+  body.innerHTML=['N','M','L','B','V'].filter(x=>F[x]).map(x=>`<div class="card mt" data-q="${x}"><h2>${x==='V'?'':x+' · '}${esc(F[x].titel)}</h2>${F[x].html}</div>`).join('');
+  const cnt=q=>{const c=body.querySelector(`[data-q="${q}"]`);if(!c)return{ok:0,part:0,open:0};const rows=[...c.querySelectorAll('tbody tr')];const r={ok:0,part:0,open:0};rows.forEach(tr=>{const s=tr.querySelector('.st');if(s)r[s.className.match(/st-(\w+)/)[1]]++;});return r;};
+  const lab={N:'Entscheidungen',M:'Mandantenfragen',L:'Eigene Fragezeichen',B:'Buchungsstand: Vorgänge'};
+  document.getElementById('qStats').innerHTML=['N','L','M','B'].map(q=>{const c=cnt(q),t=c.ok+c.part+c.open;return `<div class="card kpi"><div class="l">${q} · ${lab[q]}</div><div class="v">${c.ok+c.part} / ${t}</div><div class="n">beantwortet: ${c.ok} ganz, ${c.part} teilweise · ${c.open} nur durch Mandant/Unterlagen</div></div>`;}).join('');
+  const chips=document.getElementById('qChips');let cur='';
+  [['','Alle Zeilen'],['open','Nur offen'],['part','Nur teilweise'],['ok','Nur erledigt']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.setAttribute('aria-pressed',v===cur);
+    b.addEventListener('click',()=>{cur=v;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===b));body.querySelectorAll('[data-q] tbody tr').forEach(tr=>{const s=tr.querySelector('.st');tr.style.display=!cur||(s&&s.classList.contains('st-'+cur))?'':'none';});});chips.appendChild(b);});
+})();
+
+/* ---------- Journal ---------- */
+(function(){
+  const J=D.journal;let PS=40,page=0,list=[];
+  const q=document.getElementById('jq'),sS=document.getElementById('jStatus'),sR=document.getElementById('jRegel'),sK=document.getElementById('jKonto');
+  const uniq=i=>[...new Set(J.map(r=>r[i]))].sort();
+  uniq(11).forEach(v=>sS.add(new Option(v,v)));uniq(9).forEach(v=>sR.add(new Option(v,v)));
+  const kn={};J.forEach(r=>kn[r[4]]=r[5]);Object.keys(kn).sort().forEach(v=>sK.add(new Option(v+' '+kn[v],v)));
+  const byId=new Map();J.forEach(r=>{if(!byId.has(r[0]))byId.set(r[0],[]);byId.get(r[0]).push(r);});
+  const STC={gebucht:'st-ok',geklaert:'st-ok',offen:'st-part',beanstandet:'st-open'};
+  function filter(){const t=q.value.trim().toLowerCase();list=[...byId.values()].filter(rows=>{const r0=rows[0];
+      if(sS.value&&r0[11]!==sS.value)return false;if(sR.value&&r0[9]!==sR.value)return false;if(sK.value&&!rows.some(r=>r[4]===sK.value))return false;
+      if(t&&!rows.some(r=>r.join(' ').toLowerCase().includes(t)))return false;return true;});page=0;draw();}
+  function draw(){const pages=Math.max(1,Math.ceil(list.length/PS));page=Math.min(page,pages-1);
+    const slice=list.slice(page*PS,page*PS+PS);
+    document.getElementById('jBody').innerHTML=slice.map(rows=>rows.map((r,i)=>`<tr class="${i===0?'first':''}" data-b="${r[0]}"><td>${i===0?r[0]:''}</td><td>${i===0?r[1]:''}</td><td>${i===0?esc(r[2]):''}</td><td title="${esc(r[5])}">${r[4]} <span class="muted small">${esc(r[5])}</span></td><td class="n">${r[6]}</td><td class="n">${r[7]}</td><td>${i===0?esc(r[8]):''}</td><td>${i===0?r[9]:''}</td><td>${i===0?`<span class="st ${STC[r[11]]||''}">${r[11]}</span>`:''}</td></tr>`).join('')+`<tr class="whyrow" data-w="${rows[0][0]}" hidden><td colspan="9" class="why"><strong>Beleg:</strong> ${esc(rows[0][3])}<br><strong>Begründung:</strong> ${esc(rows[0][10])}</td></tr>`).join('');
+    const nz=list.reduce((s,rows)=>s+rows.reduce((a,r)=>a+(r[6]?num(r[6]):0),0),0);
+    document.getElementById('jInfo').textContent=`${list.length} von ${byId.size} Buchungssätzen · ${list.reduce((s,r)=>s+r.length,0)} Zeilen · Summe Soll ${eur(nz)} (= Summe Haben)`;
+    document.getElementById('jPage').textContent=`Seite ${page+1} von ${pages}`;}
+  document.getElementById('jBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-b]');if(!tr)return;const w=document.querySelector(`tr[data-w="${tr.dataset.b}"]`);if(w)w.hidden=!w.hidden;});
+  [q,sS,sR,sK].forEach(x=>x.addEventListener('input',filter));
+  document.getElementById('jPS').addEventListener('input',e=>{PS=+e.target.value;page=0;draw();});
+  window.jumpJournal=(regel,text)=>{q.value=text||'';sS.value='';sK.value='';sR.value=regel||'';filter();show('p-journal');};
+  document.getElementById('jReset').addEventListener('click',()=>{q.value='';sS.value='';sR.value='';sK.value='';document.getElementById('jPS').value='40';PS=40;filter();});
+  document.getElementById('jPrev').addEventListener('click',()=>{page=Math.max(0,page-1);draw();});
+  document.getElementById('jNext').addEventListener('click',()=>{page++;draw();});
+  filter();
+})();
+
+/* ---------- Dokumente ---------- */
+(function(){const L=document.getElementById('docList'),V=document.getElementById('docView');
+  D.docs.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.titel;b.addEventListener('click',()=>{V.innerHTML=d.html;[...L.children].forEach(x=>x.setAttribute('aria-current',x===b));});L.appendChild(b);if(i===0)b.click();});})();
+
+/* ---------- Theme ---------- */
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';});
+</script>
+</body>
+</html>

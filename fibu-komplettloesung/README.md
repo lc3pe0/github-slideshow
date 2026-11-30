@@ -8,6 +8,7 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 |---|---|
 | `journal.csv` | 285 Buchungssätze / 693 Zeilen, Format laut Aufgabe 4.2, alle 271 Belege (147 Kopien als Nullbuchung) |
 | `gewinn-und-verlust.md` | GuV nach § 275 Abs. 2 HGB (Gesamtkostenverfahren) |
+| `dashboard.html` | **Interaktives Dashboard zum Präsentieren** (offline, eine Datei): Überblick, Zahlen, Kopien-Befund, 13 Auffälligkeiten mit Umgang und Sprung ins Journal, offene Fragen mit Filter, alle 693 Journalzeilen durchsuchbar, Vorgehen und KI, alle Dokumente |
 | `auswertung.html` | Grafische Auswertung für den Mandanten (reines SVG/CSS/JS, offline, Hell/Dunkel) |
 | `mandantenschreiben.md` | 13 Auffälligkeiten (A1–A13) mit Beleg, Rechtsnorm, Euro-Wirkung und Bitte an den Mandanten |
 | `kennzahlen.md` | Die acht Pflichtzahlen |
