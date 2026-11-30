@@ -12,6 +12,34 @@ Status: 🔴 offen, wirkt stark auf die Zahlen · 🟠 offen · 🟢 erledigt
 
 ---
 
+## B – Buchungsstand: Was ist gebucht, was steht noch aus?
+
+**Belege:** Alle 271 Belege stehen im Journal. Kein Beleg ist unbearbeitet.
+
+| Gruppe | Belege | Buchungswirkung |
+|---|---:|---|
+| `gebucht`: Standardfälle, abschließend | 116 | ja |
+| `offen`: gebucht, Rückfrage kann den Betrag ändern | 2 | ja: Tankbeleg 31559 (A9), Farben-Fritzebeispiel 2001 (A10) |
+| `beanstandet`, unter Vorbehalt gebucht | 6 | ja: Mietvertrag (A1), Grundabgabenbescheid (A7), 2 × Dietrich (A8), 2 × Kopierer (A6) |
+| `beanstandet`, Kopie, Nullbuchung | 147 | nein (A2, A3) |
+
+**Noch nicht gebuchte Vorgänge.** Hierfür fehlen Unterlagen oder ein Auslöser:
+
+| # | Vorgang | Fehlende Grundlage | Status |
+|---|---|---|---|
+| B1 | Zahlungsein- und -ausgänge, Ausgleich von 1400 und 1600, Bank 1200 | Kontoauszüge | 🔴 |
+| B2 | Skonto (AR: 2 % in 10 Tagen; ER: 2–3 %) | Kontoauszüge | 🟠 |
+| B3 | Bestandsveränderung bzw. Vorräte zum 31.12. | Inventur (A4) | 🔴 |
+| B4 | Zahlung der Kaution (1500 an 1200 statt gegen 1600) | Zahlungsnachweis (A1) | 🟠 |
+| B5 | Betriebskosten-Vorauszahlungen zur Wohnung | Betrag fehlt im Mietvertrag (A1) | 🟠 |
+| B6 | Umbuchung 1548 an 1576 (164,26 €) | berichtigte Dietrich-Rechnungen (A8) | 🟠 |
+| B7 | ggf. Verbindlichkeit/Rückstellung § 14c UStG bis 8.852,25 € | Antwort zum Versand der AR-Kopien (A3) | 🔴 |
+| B8 | ggf. Weiterbelastung der Miete an einen Gesellschafter bzw. vGA-Korrektur | Antwort zur Nutzung der Wohnung (A1) | 🟠 |
+| B9 | Personal, Energie, Versicherungen, Werkstattmiete, Kfz | Belege fehlen (A5) | 🔴 |
+| B10 | Steuerrückstellungen (KSt/GewSt) | entfällt bei Verlust; erst nach Klärung von A1 (vGA) beurteilbar | 🟢 derzeit keine |
+
+---
+
 ## N – Entscheidungen für dich
 
 | # | Frage | Warum wichtig | Status |
@@ -76,3 +104,4 @@ Status: 🔴 offen, wirkt stark auf die Zahlen · 🟠 offen · 🟢 erledigt
 | 30.11.2026 | **N1 erledigt:** Das öffentliche Repository ist in Ordnung. |
 | 30.11.2026 | **N2 geprüft** (`pruefung-rechnungsnummern.md`): Die 147 Belege sind inhaltlich dieselben Rechnungen wie die Originale (bytegleich bis auf Rechnungs-, Liefer- und Fälligkeitsdatum, um +3/+6/+9 Monate verschoben). 139 tragen rückwärts laufende Nummern, der eigene Nummernkreis ist ohne Kopien lückenlos (03046 bis 03097). Neu gefunden: Fälligkeitsfehler in Rg. 20JJ03052 (in A11 ergänzt). M5, M6 und M15 sind umformuliert, L15 ist neu. Die Umbuchung wartet auf Freigabe. |
 | 30.11.2026 | **N2 umgesetzt:** 147 Kopien als Nullbuchung (`AR-KOPIE`/`ER-KOPIE`), Status `beanstandet`. Neue Zahlen: Umsatz 45.269,65 €, Material 70.458,98 €, Zahllast −5.145,84 €, Ergebnis −46.578,12 €, Eigenkapital −6.578,12 €. Alle Abgaben und die Grafik sind aktualisiert. M5, M6, M8, M10, M12–M16 sind angepasst; M17, L16 und L17 sind neu; L1, L3 und L4 sind aktualisiert. |
+| 30.11.2026 | Abschnitt **B – Buchungsstand** ergänzt: Alle 271 Belege stehen im Journal (116 gebucht, 2 offen, 6 unter Vorbehalt, 147 Kopien als Nullbuchung). Die noch nicht buchbaren Vorgänge sind als B1–B10 aufgelistet. |
