@@ -14,6 +14,7 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 | `fibu-analyse.md` | Abstimmung, Ergebnistreiber, Sensitivität, offene Punkte |
 | `regelwerk.md` | Kontierungsregeln mit `regel_id` und Statusdefinition |
 | `bilanz.md` | Kür: vorläufige Bilanz 31.12.2026 und Antwort auf die Kür-Frage |
+| `offene-fragen.md` | **Laufend gepflegt:** offene Mandantenfragen, Fragezeichen in der Lösung, Entscheidungen für den Auftraggeber |
 
 ## Die acht Zahlen
 
