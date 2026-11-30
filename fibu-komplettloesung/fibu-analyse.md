@@ -35,7 +35,7 @@
 
 | Punkt | Ergebnis | USt / Vorsteuer | Offene Posten |
 |---|---:|---:|---|
-| A1 Miete Wohnung (vGA) | HGB unverändert oder +19.920 € bei Weiterbelastung; steuerlich +19.920 € außerbilanziell | – | Kaution 3.000 € |
+| A1 Miete Wohnung (vGA, Vertrag nicht unterschrieben) | +19.920 € bei Weiterbelastung oder falls der Vertrag nie geschlossen wurde; steuerlich +19.920 € außerbilanziell bei vGA | – | Kaution 3.000 € (1500/1700) |
 | A2 ER-Kopien, falls doch echt | −95.473,73 € | +18.616,38 € VSt | 1600 +116.597,22 € |
 | A3 AR-Kopien, falls versandt | – | **Risiko +8.852,25 € USt** (§ 14c Abs. 2 UStG) | – |
 | A3 AR-Kopien, falls doch echt | +46.590,93 € | +8.852,25 € USt | 1400 +55.443,18 € |
@@ -48,7 +48,7 @@
 
 **Grenzen der Aussage:**
 
-- Ohne Bankauszüge ist nicht bekannt, was bezahlt wurde. Die Forderungen (53.870,88 €) und Verbindlichkeiten (111.223,36 €) sind Bruttowerte ohne Zahlungsabgleich. Ob auf die Kopien gezahlt wurde, lässt sich so nicht feststellen.
+- Ohne Bankauszüge ist nicht bekannt, was bezahlt wurde. Die Forderungen (53.870,88 €) und Verbindlichkeiten (108.223,36 € aus L+L zuzüglich 3.000 € Kaution) sind Bruttowerte ohne Zahlungsabgleich. Ob auf die Kopien gezahlt wurde, lässt sich so nicht feststellen.
 - Ohne Inventur fehlt die Bestandsveränderung.
 - Ab April fehlen erkennbar Belege.
 

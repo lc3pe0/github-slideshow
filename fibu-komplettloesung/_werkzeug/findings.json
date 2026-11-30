@@ -2,7 +2,7 @@
  {
   "lv": "crit",
   "t": "A1 · Mietvertrag über eine Wohnung statt über Betriebsräume",
-  "d": "Die GmbH mietet 200 m² Wohnraum „zu Wohnzwecken“ plus Stellplatz. Wohnt dort ein Gesellschafter, ist die Miete steuerlich keine Betriebsausgabe (verdeckte Gewinnausschüttung). Ein Mietvertrag für die Werkstatt fehlt.",
+  "d": "Die GmbH mietet 200 m² Wohnraum „zu Wohnzwecken“. Der Vertrag ist weder unterschrieben noch datiert, die Anlagen fehlen. Wohnt dort ein Gesellschafter, ist die Miete steuerlich keine Betriebsausgabe (verdeckte Gewinnausschüttung). Ein Mietvertrag für die Werkstatt fehlt.",
   "e": "19.920 € / Jahr"
  },
  {
@@ -38,7 +38,7 @@
  {
   "lv": "ser",
   "t": "A7 · Grundabgabenbescheid aus Musterhausen",
-  "d": "Der Bescheid ist an eine Adresse in 99999 Musterhausen gerichtet. Grundsteuer zahlt der Eigentümer, die GmbH ist aber Mieterin. Gehört ihr dort ein Grundstück?",
+  "d": "Der Bescheid ist an eine Adresse in 99999 Musterhausen gerichtet, mit Nürnberger Telefonnummer. Grundsteuer zahlt, wem das Grundstück gehört, die GmbH ist aber Mieterin. Gehört ihr dort ein Grundstück?",
   "e": "1.175 €"
  },
  {
@@ -61,9 +61,9 @@
  },
  {
   "lv": "warn",
-  "t": "A10 · Lasur zweimal binnen zwei Tagen",
-  "d": "Am 14.02. und am 16.02. wurde exakt dieselbe Menge Lasur geliefert. Bei der zweiten Lieferung ist die Lasur Eiche 11 % teurer. Handelt es sich um eine Doppellieferung?",
-  "e": "420 € bis 4.984 €"
+  "t": "A10 · Lasur doppelt geliefert? Preise uneinheitlich",
+  "d": "Am 14.02. und 16.02. wurde exakt dieselbe Menge Lasur geliefert. Die Lasur Eiche kostet mal 18,50 €, mal 20,60 €, Furnier bei Redloffbeispiel einmal 30 % mehr.",
+  "e": "695 € bis 4.984 €"
  },
  {
   "lv": "warn",

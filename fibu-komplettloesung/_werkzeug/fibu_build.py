@@ -22,6 +22,7 @@ KONTEN = {
     '1548': 'Vorsteuer, Abzug zurückgestellt (neu)',
     '1576': 'Abziehbare Vorsteuer 19 %',
     '1600': 'Verbindlichkeiten aus Lieferungen und Leistungen',
+    '1700': 'Sonstige Verbindlichkeiten (neu)',
     '1776': 'Umsatzsteuer 19 %',
     '3400': 'Wareneingang / Fertigungsmaterial 19 % Vorsteuer',
     '4210': 'Miete (unbewegliche Wirtschaftsgüter)',
@@ -165,7 +166,7 @@ for d in ar:
         text, regel, begr, status)))
 
 # ---------------- Eingangsrechnungen ----------------
-KOPIERER_ND = 7  # Jahre, AfA-Tabelle AV (Kopiergeräte)
+KOPIERER_ND = 7  # Jahre, AfA-Tabelle AV Fundstelle 6.14.10 'Vervielfaeltigungsgeraete' (BMF), geprueft 30.11.2026
 anlagen = []
 for d in er:
     text = f"ER {d['nr']} {d['lieferant']}"
@@ -223,8 +224,9 @@ for d in er:
         begr += f" Formfehler: Fälligkeit {de_datum(d['faellig'])} liegt vor dem Rechnungsdatum – Rückfrage."
         regel, status = 'ER-MAT-DAT', 'offen'
     if d['lieferant'] == 'Farben-Fritzebeispiel' and d['nr'] == '2001':
-        begr += (" Auffällig: identische Mengen wie Rechnung 1895 zwei Tage zuvor, aber Lasur Eiche 20,60 statt "
-                 "18,50 EUR/Stück (+420,00 EUR netto) – Doppellieferung bzw. Preis prüfen.")
+        begr += (" Auffällig: identische Mengen wie Rechnung 1895 zwei Tage zuvor (Doppellieferung?), Lasur Eiche "
+                 "20,60 statt 18,50 EUR/Stück (+420,00 EUR netto). Der Preis 20,60 erscheint auch in Rg. 1734, sonst 18,50 – "
+                 "Preisvereinbarung prüfen.")
         regel, status = 'ER-MAT-PREIS', 'offen'
     vorgaenge.append((d['datum'], 1, lambda d=d, text=text, begr=begr, regel=regel, status=status: buche(
         d['datum'], d['nr'], d['datei'], [
@@ -239,22 +241,26 @@ miet_begr = ("Monatliche Miete lt. Mietvertrag § 2 (Grundmiete 1.600,00 + Stell
              "Monatsersten (§ 3). Wohnraummiete steuerfrei (§ 4 Nr. 12a UStG), keine Vorsteuer. Beanstandet: Vertrag "
              "über Wohnraum 'zu Wohnzwecken' (200 m², 4 Zimmer) – betriebliche Veranlassung nicht belegt, bei Nutzung "
              "durch Gesellschafter verdeckte Gewinnausschüttung (§ 8 Abs. 3 S. 2 KStG). Betriebskosten-Vorauszahlung "
-             "im Vertrag nicht beziffert.")
+             "im Vertrag nicht beziffert. Vertrag weder datiert noch unterschrieben (S. 6), Anlagen 1–3 fehlen, Objektadresse "
+             "'Musterhobel 5' statt 'Musterhobelweg 5'. Gebucht nach Vorsichtsprinzip (§ 252 Abs. 1 Nr. 4 HGB), da Mietbeginn 01.01.2026 "
+             "vereinbart; unterschriebenes Exemplar und Zahlungsnachweis anfordern.")
 for m in range(1, 13):
     datum = f"2026-{m:02d}-01"
     vorgaenge.append((datum, 2, lambda datum=datum, m=m: buche(
         datum, f"MV-2026-{m:02d}", MV, [('4210', D('1660.00'), None, ''), ('1600', None, D('1660.00'), '')],
         f"Miete {m:02d}/2026 Wohnung Nr. 5 + Stellplatz 7, Vermieter W. Mustermann", 'DB-MIETE', miet_begr, 'beanstandet')))
 vorgaenge.append(('2026-01-01', 3, lambda: buche(
-    '2026-01-01', 'MV-KAUTION', MV, [('1500', D('3000.00'), None, ''), ('1600', None, D('3000.00'), '')],
+    '2026-01-01', 'MV-KAUTION', MV, [('1500', D('3000.00'), None, ''), ('1700', None, D('3000.00'), '')],
     'Mietkaution lt. Mietvertrag § 5, Vermieter W. Mustermann', 'DB-KAUT',
     'Kaution ist rückzahlbare Sicherheit, kein Aufwand – Ausweis als sonstiger Vermögensgegenstand. Zahlung/Form '
-    '(Sparbuch, Bürgschaft, Überweisung) unbekannt; Gegenbuchung vorerst gegen Verbindlichkeit. Beanstandet wie Mietvertrag.',
+    '(Sparbuch, Bürgschaft, Überweisung) unbekannt; Bis zum Zahlungsnachweis als sonstige Verbindlichkeit gegenüber dem Vermieter (keine Lieferung/Leistung, daher nicht 1600). Beanstandet wie Mietvertrag.',
     'beanstandet')))
 ga_begr = ("Grundabgabenbescheid 2026 Stadt Musterhausen, 0 % USt (hoheitliche Abgaben, keine Vorsteuer). "
            "Beanstandet: Bescheid adressiert an 'Musterhobelweg 5, 99999 Musterhausen', Firmensitz ist 90451 Nürnberg; "
            "Grundsteuer trifft den Eigentümer (§ 10 GrStG), die GmbH ist laut Mietvertrag aber Mieterin – "
-           "Grundbesitz der GmbH nicht belegt.")
+           "Grundbesitz der GmbH nicht belegt. Weitere Ungereimtheiten: "
+           "PLZ 99999 und Telefonnummer mit Nürnberger Vorwahl 0911 für eine 'Stadt Musterhausen', Bescheid als 'Rechnung' mit "
+           "Rechnungsnummer und 0 % USt gestaltet.")
 vorgaenge.append(('2026-01-02', 4, lambda: buche(
     '2026-01-02', '2026001', GA, [
         ('4340', D('921.99'), None, 'Pos. 1 Grundsteuer.'),
@@ -275,7 +281,7 @@ for d in sorted(anlagen, key=lambda d: d['datum']):
     vorgaenge.append(('2026-12-31', 5, lambda d=d, afa=afa, monate=monate: buche(
         '2026-12-31', f"AfA-{d['nr']}-{d['datum'][5:7]}", d['datei'], [('4830', afa, None, ''), ('0490', None, afa, '')],
         f"AfA 2026 Kopiergerät(e) aus ER {d['nr']} vom {de_datum(d['datum'])}", 'AFA-BGA',
-        f"Lineare AfA § 253 Abs. 3 HGB / § 7 Abs. 1 EStG, Nutzungsdauer {KOPIERER_ND} Jahre (AfA-Tabelle AV, Kopiergeräte), "
+        f"Lineare AfA § 253 Abs. 3 HGB / § 7 Abs. 1 EStG, Nutzungsdauer {KOPIERER_ND} Jahre (AfA-Tabelle AV Fundstelle 6.14.10 Vervielfältigungsgeräte), "
         f"zeitanteilig {monate}/12 ab Anschaffungsmonat: {de(d['netto'])} / {KOPIERER_ND * 12} Monate × {monate} = {de(afa)}.",
         'geklaert')))
 

@@ -24,14 +24,17 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 ### A1 · Mietvertrag über eine Wohnung statt über Betriebsräume
 
 - **Was ist uns aufgefallen?** Der Mietvertrag mit Herrn Werner Mustermann (Beleg `26_BAKO_ER_Mietvertrag.pdf`) betrifft die Wohnung Nr. 5 im 1. Stock, Musterhobel 5. Sie hat 4 Zimmer und rund 200 m² und wird ausdrücklich **„zu Wohnzwecken“** vermietet (§ 1, § 9 des Vertrags). Mieterin ist die GmbH. Dazu gehören ein Tiefgaragenstellplatz und eine Kaution von 3.000 €. Ein Mietvertrag über Werkstatt- oder Büroräume liegt uns dagegen nicht vor.
+
+  Außerdem ist das uns vorliegende Exemplar **weder datiert noch unterschrieben** (Seite 6, Ort/Datum und beide Unterschriftszeilen leer). Die Anlagen 1–3 fehlen: Betriebskostenaufstellung, Hausordnung und Übergabeprotokoll. Die Wohnung liegt laut Vertrag im Haus „Musterhobel 5“, Ihr Firmensitz ist „Musterhobelweg 5“.
 - **Warum ist das ein Problem?** Eine GmbH braucht für ihren Betrieb keine Wohnung. Wohnt dort ein Gesellschafter oder Geschäftsführer bzw. dessen Familie, so gilt die von der GmbH gezahlte Miete steuerlich als **verdeckte Gewinnausschüttung** (§ 8 Abs. 3 S. 2 KStG). Sie mindert dann das steuerliche Einkommen nicht, und beim Gesellschafter fällt Kapitalertragsteuer an. Wohnraummiete ist zudem umsatzsteuerfrei (§ 4 Nr. 12a UStG), es gibt also keine Vorsteuer. Außerdem fehlt die Angabe zur Höhe der Betriebskosten-Vorauszahlung.
-- **Was bedeutet das in Euro?** Die Miete beträgt 1.660 € pro Monat, also **19.920 € im Jahr 2026**. Das ist nach dem Material der zweitgrößte Aufwandsposten und entspricht 44 % Ihres Umsatzes. Wir haben ihn vorläufig als Aufwand gebucht (Konto 4210). Die Kaution von 3.000 € steht als Forderung in der Bilanz (Konto 1500), nicht als Aufwand.
+- **Was bedeutet das in Euro?** Die Miete beträgt 1.660 € pro Monat, also **19.920 € im Jahr 2026**. Das ist nach dem Material der zweitgrößte Aufwandsposten und entspricht 44 % Ihres Umsatzes. Wir haben ihn vorläufig als Aufwand gebucht (Konto 4210). Die Kaution von 3.000 € steht als Forderung in der Bilanz (Konto 1500), nicht als Aufwand. Bis zur Zahlung steht ihr eine Verbindlichkeit gegenüber dem Vermieter gegenüber (Konto 1700). Sollte der Vertrag nie zustande gekommen sein, entfällt der Aufwand, und der Verlust sinkt auf 26.658,12 €.
 - **Was brauchen wir von Ihnen?**
   1. Wer nutzt die Wohnung und wofür?
   2. Gibt es einen Untermiet- oder Nutzungsvertrag mit einem Gesellschafter?
   3. Wo liegt Ihre Werkstatt, und gibt es dafür einen Mietvertrag?
   4. Wie hoch sind die Betriebskosten-Vorauszahlungen?
   5. Wie wurde die Kaution geleistet?
+  6. Bitte senden Sie uns das **unterschriebene** Exemplar mit allen Anlagen sowie die Zahlungsnachweise der Miete.
 
 ### A2 · 81 Lieferantenrechnungen sind Kopien
 
@@ -82,7 +85,7 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
   | Januar bis März | 32.860,62 € | 62.076,08 € |
   | April bis November | 12.409,03 € | 8.382,90 € |
 
-  Für **Juni, September und Dezember** gibt es gar keine Rechnung. Ebenso fehlen alle Unterlagen, die zu einem laufenden Betrieb gehören: Bankauszüge, Kassenbuch, Löhne bzw. Geschäftsführervergütung, Strom und Heizung, Versicherungen, Telefon, Kfz-Unterlagen und Werkstattmiete.
+  Für **Juni, September und Dezember** gibt es gar keine Rechnung. Zudem fehlen in der fortlaufenden DATEV-Belegnummerierung Ihrer Ausgangsrechnungen vier Nummern (549113, 549151, 549178, 549179). Ihr Rechnungsnummernkreis selbst ist lückenlos. Wir möchten trotzdem wissen, ob dort Dokumente gelöscht oder nicht übergeben wurden. Ebenso fehlen alle Unterlagen, die zu einem laufenden Betrieb gehören: Bankauszüge, Kassenbuch, Löhne bzw. Geschäftsführervergütung, Strom und Heizung, Versicherungen, Telefon, Kfz-Unterlagen und Werkstattmiete.
 - **Warum ist das ein Problem?** Die Buchführung muss **vollständig** sein (§ 146 Abs. 1 AO, § 239 Abs. 2 HGB). Fehlende Monate machen sie bei einer Prüfung angreifbar und können zu Hinzuschätzungen führen (§ 162 AO). Ist das Geschäft ab April tatsächlich so stark zurückgegangen, müssen wir das wissen, auch für die Beurteilung nach A12.
 - **Was bedeutet das in Euro?** Nicht bezifferbar.
 - **Was brauchen wir von Ihnen?** Alle Belege und Kontoauszüge für 2026. Bitte erklären Sie uns außerdem kurz den Geschäftsverlauf ab April.
@@ -91,13 +94,13 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 
 - **Was ist uns aufgefallen?** Bürobedarf Test hat Ihnen drei „Digitalkopiergeräte HS-1233“ berechnet: eines am 20.01. (Rg. 1088) und zwei am 05.08. (Rg. 4002), jeweils 899,99 € netto. Drei weitere Exemplare der Rechnung 1088 sind Kopien und gehören zu A2.
 - **Warum ist das ein Problem?** Drei Kopierer sind für eine Schreinerei ungewöhnlich. Buchhalterisch gilt: Ein Gerät über 800 € netto ist kein „geringwertiges Wirtschaftsgut“ (§ 6 Abs. 2 EStG) und auch kein Bürobedarf. Es muss als Anlagevermögen erfasst und über die Nutzungsdauer abgeschrieben werden.
-- **Was bedeutet das in Euro?** Die Anschaffungskosten betragen **2.699,97 €**, die Vorsteuer 513,00 €. Wir haben die Kopierer aktiviert und über 7 Jahre abgeschrieben. Die Abschreibung 2026 beträgt **235,71 €**.
+- **Was bedeutet das in Euro?** Die Anschaffungskosten betragen **2.699,97 €**, die Vorsteuer 513,00 €. Wir haben die Kopierer aktiviert und über 7 Jahre abgeschrieben, wie es die amtliche AfA-Tabelle für Vervielfältigungsgeräte vorsieht (Fundstelle 6.14.10). Die Abschreibung 2026 beträgt **235,71 €**.
 - **Was brauchen wir von Ihnen?** Bitte bestätigen Sie, dass drei Kopierer im Betrieb stehen und wo. Bitte legen Sie außerdem den Zahlungsnachweis vor.
 
 ### A7 · Grundabgabenbescheid für eine Adresse in Musterhausen
 
-- **Was ist uns aufgefallen?** Der Grundabgabenbescheid 2026 der Stadt Musterhausen (Beleg `26_BAKO_ER_Grundabgabenbescheid.pdf`) ist an „Musterhobelweg 5, **99999 Musterhausen**“ gerichtet. Ihr Firmensitz ist 90451 Nürnberg. Festgesetzt sind Grundsteuer 921,99 €, Straßenreinigung 35,57 € und Abfall 217,00 €, zusammen 1.174,56 € in 12 Raten zu 97,88 €.
-- **Warum ist das ein Problem?** Grundsteuer schuldet der **Eigentümer** eines Grundstücks (§ 10 GrStG). Laut Ihren Unterlagen ist die GmbH aber Mieterin. Entweder gehört der GmbH ein Grundstück in Musterhausen, das dann in der Bilanz fehlt, oder der Bescheid betrifft jemand anderen bzw. ein privates Grundstück. Dann ist er keine Betriebsausgabe der GmbH.
+- **Was ist uns aufgefallen?** Der Grundabgabenbescheid 2026 der Stadt Musterhausen (Beleg `26_BAKO_ER_Grundabgabenbescheid.pdf`) ist an „Musterhobelweg 5, **99999 Musterhausen**“ gerichtet. Ihr Firmensitz ist 90451 Nürnberg. Ungewöhnlich sind auch die Telefonnummer der „Stadt Musterhausen“ mit Nürnberger Vorwahl (0911) und die Aufmachung als „Rechnung“ mit Rechnungsnummer. Festgesetzt sind Grundsteuer 921,99 €, Straßenreinigung 35,57 € und Abfall 217,00 €, zusammen 1.174,56 € in 12 Raten zu 97,88 €.
+- **Warum ist das ein Problem?** Grundsteuer schuldet, wem das Grundstück steuerlich zugerechnet ist, in der Regel der **Eigentümer** (§ 10 GrStG). Laut Ihren Unterlagen ist die GmbH aber Mieterin. Entweder gehört der GmbH ein Grundstück in Musterhausen, das dann in der Bilanz fehlt, oder der Bescheid betrifft jemand anderen bzw. ein privates Grundstück. Dann ist er keine Betriebsausgabe der GmbH.
 - **Was bedeutet das in Euro?** **1.174,56 €** Aufwand, vorläufig gebucht.
 - **Was brauchen wir von Ihnen?** Bitte klären Sie, welches Grundstück der Bescheid betrifft und wem es gehört. Falls es der GmbH gehört, brauchen wir den Kaufvertrag.
 
@@ -128,10 +131,10 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 
 ### A10 · Lasur zweimal binnen zwei Tagen, zu unterschiedlichen Preisen
 
-- **Was ist uns aufgefallen?** Farben-Fritzebeispiel hat am 14.02. (Rg. 1895) und am 16.02.2026 (Rg. 2001) exakt dieselben Mengen geliefert: 10 × Palisander, 30 × Teak und 200 × Lasur Eiche. Bei der zweiten Rechnung kostet die Lasur Eiche aber **20,60 € statt 18,50 €** pro Stück. Die weiteren Exemplare beider Rechnungen sind Kopien (A2).
-- **Warum ist das ein Problem?** Möglich ist eine **Doppellieferung oder Doppelberechnung**. Mindestens die Preiserhöhung um 11 % binnen zwei Tagen ist erklärungsbedürftig.
-- **Was bedeutet das in Euro?** Die Preisdifferenz beträgt **420,00 €** netto. Ist Rg. 2001 eine Doppelberechnung, entfallen **4.984,00 €** Aufwand und 946,96 € Vorsteuer.
-- **Was brauchen wir von Ihnen?** Lieferscheine und Zahlungsnachweise für beide Rechnungen sowie die Preisvereinbarung mit Farben-Fritzebeispiel.
+- **Was ist uns aufgefallen?** Farben-Fritzebeispiel hat am 14.02. (Rg. 1895) und am 16.02.2026 (Rg. 2001) exakt dieselben Mengen geliefert: 10 × Palisander, 30 × Teak und 200 × Lasur Eiche. Bei der zweiten Rechnung kostet die Lasur Eiche aber **20,60 € statt 18,50 €** pro Stück. Diesen höheren Preis berechnet Farben-Fritzebeispiel auch in Rg. 1734 (08.02.), sonst durchweg 18,50 €. Einen Mengenrabatt erklärt das nicht, denn gerade die großen Mengen sind teurer. Ähnlich bei Jochen Redloffbeispiel: Furnier Eiche hell 100 cm kostet einmal 73,78 €, einmal 95,63 € (+30 %). Die weiteren Exemplare beider Rechnungen sind Kopien (A2).
+- **Warum ist das ein Problem?** Möglich ist eine **Doppellieferung oder Doppelberechnung**. Mindestens die uneinheitlichen Preise sind erklärungsbedürftig.
+- **Was bedeutet das in Euro?** Die Preisdifferenz beträgt bei Rg. 2001 **420,00 €**, bei Rg. 1734 **210,00 €** und bei Redloffbeispiel Rg. 1009 **65,55 €** netto. Ist Rg. 2001 eine Doppelberechnung, entfallen **4.984,00 €** Aufwand und 946,96 € Vorsteuer.
+- **Was brauchen wir von Ihnen?** Lieferscheine und Zahlungsnachweise für Rg. 1895 und 2001 sowie die Preisvereinbarungen mit Farben-Fritzebeispiel und Jochen Redloffbeispiel.
 
 ### A11 · Fälligkeitsdatum passt nicht zum Rechnungsdatum
 
@@ -154,7 +157,8 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 ## Hinweise zu unserer Buchung
 
 - Die **147 Kopien** (A2, A3) stehen im Journal mit dem Betrag 0,00 € und einem Verweis auf die jeweilige Originalrechnung. So bleibt jeder Beleg auffindbar, ohne dass er Ergebnis oder Umsatzsteuer verfälscht. Stellt sich ein Beleg als echte Lieferung heraus, buchen wir ihn nach.
-- Wir haben **ein Konto zusätzlich** zum vereinbarten Kontenplan angelegt: **1548 „Vorsteuer, Abzug zurückgestellt“**. Dort parken wir die Vorsteuer aus den Dietrich-Rechnungen (A8), bis die Rechnungen berichtigt sind.
+- Wir haben **zwei Konten zusätzlich** zum vereinbarten Kontenplan angelegt. Das erste ist **1548 „Vorsteuer, Abzug zurückgestellt“**. Dort parken wir die Vorsteuer aus den Dietrich-Rechnungen (A8), bis die Rechnungen berichtigt sind.
+- Für die noch nicht gezahlte **Mietkaution** haben wir Konto **1700 „Sonstige Verbindlichkeiten“** angelegt. Sie ist keine Verbindlichkeit aus Lieferungen und Leistungen.
 - Die **Kopierer** stehen auf Konto 0490 (Betriebs- und Geschäftsausstattung) und nicht auf 0480 (GWG) oder 4930 (Bürobedarf), siehe A6.
 - **Zahlungen und Skonto** konnten wir mangels Kontoauszügen nicht buchen. Alle Rechnungen erscheinen daher noch als offen.
 
@@ -163,7 +167,7 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 1. Erklärung, wie die 147 Rechnungskopien entstanden sind und ob Sie Kopien Ihrer eigenen Rechnungen an Kunden verschickt haben (A2, A3, A11)
 2. Kontoauszüge 2026 (alle Monate) und gegebenenfalls Kassenbuch
 3. Inventur zum 31.12.2026 (A4)
-4. Erklärung zur Wohnung, zum Werkstattmietvertrag und zur Kaution (A1)
+4. Unterschriebener Mietvertrag mit Anlagen, Erklärung zur Nutzung der Wohnung, Werkstattmietvertrag und Kaution (A1)
 5. Übrige laufende Kosten und eine kurze Erklärung zum Geschäftsverlauf ab April (A5)
 6. Klärung des Grundstücks in Musterhausen (A7), der Kopierer (A6) und des Fahrzeugs (A9)
 7. Berichtigte Rechnungen von Dietrich Tonexempel (A8) und Unterlagen zu Farben-Fritzebeispiel (A10)

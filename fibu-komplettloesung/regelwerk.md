@@ -34,10 +34,10 @@ Hat ein Beleg mehrere Buchungssätze, zählt für die Belegstatistik der schwers
 | **ER-MAT-PREIS** | Farben-Fritzebeispiel Rg. 2001: gleiche Mengen wie Rg. 1895 zwei Tage zuvor, höherer Preis | wie ER-MAT | Doppellieferung / Preisabweichung klären | offen |
 | **ER-MAT-EMPF** | Leistungsempfänger falsch bezeichnet („Muster GmbH“) | 3400 + **1548** an 1600 | § 14 Abs. 4 Nr. 1 UStG; Vorsteuer erst nach Berichtigung (§ 31 Abs. 5 UStDV) – bis dahin zurückgestellt, nicht in der Zahllast | beanstandet |
 | **ER-ANL** | Kopiergerät(e), je Stück 899,99 € netto | 0490 + 1576 an 1600 | Selbständig nutzbares, bewegliches Anlagegut > 800 € → kein GWG (§ 6 Abs. 2 EStG), Aktivierung § 246 Abs. 1, § 253 Abs. 1 HGB; **nicht** 4930 Bürobedarf, **nicht** 0480 GWG | beanstandet (Existenz der 3 Geräte nachweisen) |
-| **AFA-BGA** | Abschreibung der aktivierten Kopierer zum 31.12. | 4830 an 0490 | Linear, ND 7 Jahre (AfA-Tabelle AV, Kopiergeräte), monatsgenau ab Anschaffungsmonat (§ 253 Abs. 3 HGB, § 7 Abs. 1 S. 4 EStG) | geklaert |
+| **AFA-BGA** | Abschreibung der aktivierten Kopierer zum 31.12. | 4830 an 0490 | Linear, ND 7 Jahre (AfA-Tabelle AV, Fundstelle 6.14.10 „Vervielfältigungsgeräte“, am BMF-Original geprüft), monatsgenau ab Anschaffungsmonat (§ 253 Abs. 3 HGB, § 7 Abs. 1 S. 4 EStG) | geklaert |
 | **ER-KFZ** | Tankstellenbeleg (Benzin) | 4530 + 1576 an 1600 | Laufende Kfz-Kosten; kein Fahrzeug im Bestand erkennbar → Rückfrage | offen |
 | **DB-MIETE** | Mietvertrag, Monatsmiete 1.660 € (Sollstellung zum Monatsersten, 12×) | 4210 an 1600 | Wohnraummiete umsatzsteuerfrei § 4 Nr. 12a UStG, keine Option möglich (§ 9 Abs. 2 UStG) → keine Vorsteuer; Wohnraum „zu Wohnzwecken“ → vGA-Risiko § 8 Abs. 3 S. 2 KStG | beanstandet |
-| **DB-KAUT** | Mietkaution 3.000 € | 1500 an 1600 | Rückzahlbare Sicherheit, kein Aufwand | beanstandet |
+| **DB-KAUT** | Mietkaution 3.000 € | 1500 an **1700** | Rückzahlbare Sicherheit, kein Aufwand; bis zur Zahlung sonstige Verbindlichkeit gegenüber dem Vermieter, keine Lieferverbindlichkeit | beanstandet |
 | **DB-GRST** | Grundabgabenbescheid 2026 | 4340 (Grundsteuer 921,99) + 4980 (Straßenreinigung/Abfall 252,57) an 1600 | Hoheitliche Abgaben ohne USt; Grundsteuer = sonstige Steuern § 275 Abs. 2 Nr. 16 HGB; Adresse und Eigentum unklar | beanstandet |
 
 ## Bewusst nicht gebucht
@@ -47,8 +47,9 @@ Hat ein Beleg mehrere Buchungssätze, zählt für die Belegstatistik der schwers
 - **Bestandsveränderung/Inventur:** Es liegt keine Inventur vor (§ 240 HGB). Der gesamte Wareneingang wird als Aufwand gezeigt.
 - **Betriebskosten-Vorauszahlung** laut Mietvertrag: Der Vertrag nennt keinen Betrag.
 
-## Neu angelegtes Konto
+## Neu angelegte Konten
 
 | Konto | Bezeichnung | Grund |
 |---|---|---|
+| 1700 | Sonstige Verbindlichkeiten | Verpflichtung zur Leistung der Mietkaution (DB-KAUT). Sie ist keine Verbindlichkeit aus Lieferungen und Leistungen und wird daher nach § 266 Abs. 3 C.8 HGB gesondert ausgewiesen. |
 | 1548 | Vorsteuer, Abzug zurückgestellt | Vorsteuer aus formell mangelhaften Rechnungen (falscher Empfänger) separat halten, bis die berichtigte Rechnung vorliegt. Danach Umbuchung 1576 an 1548. |
