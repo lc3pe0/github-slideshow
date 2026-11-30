@@ -1,0 +1,80 @@
+[
+ {
+  "lv": "crit",
+  "t": "A1 · Mietvertrag über eine Wohnung statt über Betriebsräume",
+  "d": "Die GmbH mietet 200 m² Wohnraum „zu Wohnzwecken“ plus Stellplatz. Wohnt dort ein Gesellschafter, ist die Miete steuerlich keine Betriebsausgabe (verdeckte Gewinnausschüttung). Ein Mietvertrag für die Werkstatt fehlt.",
+  "e": "19.920 € / Jahr"
+ },
+ {
+  "lv": "crit",
+  "t": "A2 · Lieferanten-Rechnungsnummern kommen viermal vor",
+  "d": "81 Eingangsrechnungen haben dieselbe Nummer und denselben Inhalt wie eine frühere Rechnung desselben Lieferanten. War das eine echte Nachbestellung, oder wurde die Rechnung doppelt erfasst?",
+  "e": "97.981 € Aufwand"
+ },
+ {
+  "lv": "crit",
+  "t": "A3 · Eigene Rechnungsnummern mehrfach vergeben",
+  "d": "Sie haben 22 Ihrer Rechnungsnummern je viermal verwendet, das ergibt 66 Wiederholungen. Rechnungsnummern müssen einmalig sein. Bitte bestätigen Sie die Lieferungen.",
+  "e": "46.591 € Umsatz"
+ },
+ {
+  "lv": "ser",
+  "t": "A4 · Kein Lagerbestand erfasst",
+  "d": "Sie haben fast doppelt so viel Material eingekauft wie verkauft. Material, das am 31.12. noch im Lager liegt, mindert den Verlust. Dafür brauchen wir Ihre Inventur.",
+  "e": "Inventur fehlt"
+ },
+ {
+  "lv": "ser",
+  "t": "A5 · Belege für Juni, September und Dezember fehlen",
+  "d": "In drei Monaten gibt es weder Verkäufe noch Einkäufe. Außerdem fehlen Bankauszüge, Löhne, Strom, Versicherungen und die Werkstattmiete.",
+  "e": "nicht bezifferbar"
+ },
+ {
+  "lv": "ser",
+  "t": "A6 · Sechs Kopierer in einem Jahr",
+  "d": "Jeder Kopierer kostet 899,99 € netto. Wir haben die Geräte als Anlagevermögen erfasst und schreiben sie über 7 Jahre ab. Stehen alle sechs Geräte in Ihrem Betrieb?",
+  "e": "5.400 € Anschaffung"
+ },
+ {
+  "lv": "ser",
+  "t": "A7 · Grundabgabenbescheid aus Musterhausen",
+  "d": "Der Bescheid ist an eine Adresse in 99999 Musterhausen gerichtet. Grundsteuer zahlt der Eigentümer, die GmbH ist aber Mieterin. Gehört ihr dort ein Grundstück?",
+  "e": "1.175 €"
+ },
+ {
+  "lv": "ser",
+  "t": "A12 · Eigenkapital rechnerisch aufgezehrt",
+  "d": "Nach den vorläufigen Zahlen ist mehr als das gesamte Eigenkapital verloren. Damit greift die Pflicht nach § 49 Abs. 3 GmbHG. Mit der Inventur und nach Klärung von A2 und A3 kann sich das Bild ändern.",
+  "e": "−55.461 € EK"
+ },
+ {
+  "lv": "warn",
+  "t": "A8 · Rechnungen an „Muster GmbH“",
+  "d": "Fünf Rechnungen von Dietrich Tonexempel nennen nicht Ihren vollständigen Firmennamen. Mit einer berichtigten Rechnung bekommen Sie die Vorsteuer.",
+  "e": "383 € Vorsteuer"
+ },
+ {
+  "lv": "warn",
+  "t": "A9 · Tankrechnungen ohne Firmenfahrzeug",
+  "d": "Es gibt viermal Benzin, aber kein Fahrzeug im Belegbestand. Welches Fahrzeug wurde betankt?",
+  "e": "234 € + 44 € VSt"
+ },
+ {
+  "lv": "warn",
+  "t": "A10 · Lasur zweimal binnen zwei Tagen",
+  "d": "Farben-Fritzebeispiel liefert jedes Quartal zweimal dieselbe Menge Lasur. Bei der zweiten Lieferung ist die Lasur Eiche 11 % teurer.",
+  "e": "1.680 € Mehrpreis"
+ },
+ {
+  "lv": "warn",
+  "t": "A11 · Rechnung vor dem Ausstellungsdatum fällig",
+  "d": "Rechnung 6831 von Holzhandel Spanexempel ist auf den 03.08. datiert, aber laut Rechnung schon am 18.06. fällig.",
+  "e": "590 €"
+ },
+ {
+  "lv": "warn",
+  "t": "A13 · Cent-Differenzen und Platzhalter in Ihren Rechnungen",
+  "d": "Menge × Einzelpreis weicht teils um 1 bis 2 Cent vom Positionsbetrag ab. Außerdem stehen „20JJ“ als Präfix und „0PRODunstabzugshaube“ als Artikelname auf Ihren Rechnungen.",
+  "e": "geringfügig"
+ }
+]
