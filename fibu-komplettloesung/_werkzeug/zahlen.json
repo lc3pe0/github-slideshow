@@ -4,44 +4,44 @@
  "belege_er_xml": 151,
  "belege_pdf": 2,
  "belege_status": {
-  "beanstandet": 12,
+  "beanstandet": 153,
   "gebucht": 116,
-  "offen": 143
+  "offen": 2
  },
- "buchungssaetze": 288,
- "journalzeilen": 846,
+ "buchungssaetze": 285,
+ "journalzeilen": 693,
  "salden": {
-  "0490": "4971.37",
-  "1400": "109314.06",
+  "0490": "2464.26",
+  "1400": "53870.88",
   "1500": "3000.00",
-  "1548": "383.02",
-  "1576": "32144.69",
-  "1600": "-227820.58",
-  "1776": "-17453.48",
-  "3400": "165564.29",
+  "1548": "164.26",
+  "1576": "13747.07",
+  "1600": "-111223.36",
+  "1776": "-8601.23",
+  "3400": "70458.98",
   "4210": "19920.00",
   "4340": "921.99",
-  "4530": "234.08",
-  "4830": "428.57",
+  "4530": "58.52",
+  "4830": "235.71",
   "4980": "252.57",
-  "8400": "-91860.58"
+  "8400": "-45269.65"
  },
- "umsatz": "91860.58",
- "material": "165564.29",
- "vorsteuer": "32144.69",
- "vorsteuer_zurueck": "383.02",
- "ust": "17453.48",
- "zahllast": "-14691.21",
+ "umsatz": "45269.65",
+ "material": "70458.98",
+ "vorsteuer": "13747.07",
+ "vorsteuer_zurueck": "164.26",
+ "ust": "8601.23",
+ "zahllast": "-5145.84",
  "aufwand": {
-  "3400": "165564.29",
+  "3400": "70458.98",
   "4210": "19920.00",
   "4340": "921.99",
-  "4530": "234.08",
-  "4830": "428.57",
+  "4530": "58.52",
+  "4830": "235.71",
   "4980": "252.57"
  },
- "ergebnis": "-95460.92",
- "afa": "428.57",
+ "ergebnis": "-46578.12",
+ "afa": "235.71",
  "anlagen": [
   {
    "datei": "Original_#dst#_550818_1088_20260120_Bürobedarf Test__#dst#_UBL.xml",
@@ -54,26 +54,6 @@
    "rbw": "771.42"
   },
   {
-   "datei": "Original_#dst#_550918_1088_20260420_Bürobedarf Test__#dst#_UBL.xml",
-   "nr": "1088",
-   "datum": "2026-04-20",
-   "stueck": 1,
-   "ak": "899.99",
-   "monate": 9,
-   "afa": "96.43",
-   "rbw": "803.56"
-  },
-  {
-   "datei": "Original_#dst#_550847_1088_20260720_Bürobedarf Test__#dst#_UBL.xml",
-   "nr": "1088",
-   "datum": "2026-07-20",
-   "stueck": 1,
-   "ak": "899.99",
-   "monate": 6,
-   "afa": "64.29",
-   "rbw": "835.70"
-  },
-  {
    "datei": "Original_#dst#_550899_4002_20260805_Bürobedarf Test__#dst#_UBL.xml",
    "nr": "4002",
    "datum": "2026-08-05",
@@ -82,16 +62,6 @@
    "monate": 5,
    "afa": "107.14",
    "rbw": "1692.84"
-  },
-  {
-   "datei": "Original_#dst#_550935_1088_20261020_Bürobedarf Test__#dst#_UBL.xml",
-   "nr": "1088",
-   "datum": "2026-10-20",
-   "stueck": 1,
-   "ak": "899.99",
-   "monate": 3,
-   "afa": "32.14",
-   "rbw": "867.85"
   }
  ],
  "monate": {
@@ -111,13 +81,13 @@
    "sonstiges": "1660.00"
   },
   "2026-04": {
-   "umsatz": "8990.98",
-   "material": "10121.40",
-   "sonstiges": "1718.52"
+   "umsatz": "1803.35",
+   "material": "1377.00",
+   "sonstiges": "1660.00"
   },
   "2026-05": {
-   "umsatz": "9761.17",
-   "material": "24063.44",
+   "umsatz": "1418.49",
+   "material": "1106.07",
    "sonstiges": "1660.00"
   },
   "2026-06": {
@@ -126,13 +96,13 @@
    "sonstiges": "1660.00"
   },
   "2026-07": {
-   "umsatz": "8365.22",
-   "material": "11224.90",
-   "sonstiges": "1718.52"
+   "umsatz": "1177.59",
+   "material": "2480.50",
+   "sonstiges": "1660.00"
   },
   "2026-08": {
-   "umsatz": "10922.56",
-   "material": "23438.13",
+   "umsatz": "2579.88",
+   "material": "480.76",
    "sonstiges": "1660.00"
   },
   "2026-09": {
@@ -141,51 +111,54 @@
    "sonstiges": "1660.00"
   },
   "2026-10": {
-   "umsatz": "11028.69",
-   "material": "10771.15",
-   "sonstiges": "1718.52"
+   "umsatz": "3841.06",
+   "material": "2026.75",
+   "sonstiges": "1660.00"
   },
   "2026-11": {
-   "umsatz": "9931.34",
-   "material": "23869.19",
+   "umsatz": "1588.66",
+   "material": "911.82",
    "sonstiges": "1660.00"
   },
   "2026-12": {
    "umsatz": "0",
    "material": "0",
-   "sonstiges": "2088.57"
+   "sonstiges": "1895.71"
   }
  },
  "lieferanten": {
-  "Farben-Fritzebeispiel": "57503.40",
-  "Sägewerk Kumpfmühle Test": "30557.40",
-  "Jochen Redloffbeispiel": "23219.51",
-  "Kreditortestrium GmbH": "19828.62",
-  "Holzfachmarkt Zimmertest": "13712.60",
-  "Friedrich Klausmuster": "6282.60",
-  "Bürobedarf Test": "5399.94",
-  "Holzhandel Spanexempel": "3701.72",
-  "Sägewerk Testtanne": "3320.00",
-  "Dietrich Tonexempel": "2015.88",
-  "Unkastester & Hübnerbeispiel": "1782.15",
+  "Farben-Fritzebeispiel": "17639.40",
+  "Kreditortestrium GmbH": "12466.92",
+  "Sägewerk Kumpfmühle Test": "9526.50",
+  "Jochen Redloffbeispiel": "8994.14",
+  "Holzfachmarkt Zimmertest": "8640.65",
+  "Friedrich Klausmuster": "2861.10",
+  "Sägewerk Testtanne": "2739.50",
+  "Bürobedarf Test": "2699.97",
+  "Holzhandel Spanexempel": "2214.77",
   "Holzhandel Musterwald": "1616.91",
   "Höflerbeispiel Industrielacke": "1020.00",
   "Schmitt Holz GmbH Test": "1003.50",
-  "Mustertankstelle Schmidt": "234.08"
+  "Unkastester & Hübnerbeispiel": "871.05",
+  "Dietrich Tonexempel": "864.54",
+  "Mustertankstelle Schmidt": "58.52"
  },
  "kunden": {
-  "Erwin Laubangermuster": "17605.95",
-  "Exempelbauer Büromöbel": "16233.66",
-  "Musterwalter & Co.": "10848.49",
-  "Christiane Beispielrückers": "10846.78",
-  "Georg Grütling-Muster": "10126.17",
-  "Möbel Testgruber": "9824.23",
-  "Einrichtungshaus Finkmuster": "4899.78",
-  "Karl Musterhansen": "4107.62",
+  "Christiane Beispielrückers": "7015.60",
+  "Exempelbauer Büromöbel": "6805.08",
+  "Erwin Laubangermuster": "6723.93",
+  "Georg Grütling-Muster": "5172.33",
+  "Musterwalter & Co.": "3787.27",
+  "Möbel Testgruber": "3698.29",
+  "Einrichtungshaus Finkmuster": "3629.19",
   "Gundela Klauke-Beispiel": "3452.28",
-  "Angela Gutmuster": "2991.24",
-  "Georg Mustermöller": "924.38"
+  "Karl Musterhansen": "3313.49",
+  "Georg Mustermöller": "924.38",
+  "Angela Gutmuster": "747.81"
  },
+ "belege_erfolgswirksam": 124,
+ "ar_kopien_brutto": "55443.18",
+ "er_kopien_brutto": "116597.22",
  "ar_nr_wiederholt": 66,
  "ar_nr_gruppen": 22,
  "er_nr_wiederholt": 81,

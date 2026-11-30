@@ -6,7 +6,7 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 
 | Datei | Inhalt |
 |---|---|
-| `journal.csv` | 288 Buchungssätze / 846 Zeilen, Format laut Aufgabe 4.2, alle 271 Belege |
+| `journal.csv` | 285 Buchungssätze / 693 Zeilen, Format laut Aufgabe 4.2, alle 271 Belege (147 Kopien als Nullbuchung) |
 | `gewinn-und-verlust.md` | GuV nach § 275 Abs. 2 HGB (Gesamtkostenverfahren) |
 | `auswertung.html` | Grafische Auswertung für den Mandanten (reines SVG/CSS/JS, offline, Hell/Dunkel) |
 | `mandantenschreiben.md` | 13 Auffälligkeiten (A1–A13) mit Beleg, Rechtsnorm, Euro-Wirkung und Bitte an den Mandanten |
@@ -14,34 +14,34 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 | `fibu-analyse.md` | Abstimmung, Ergebnistreiber, Sensitivität, offene Punkte |
 | `regelwerk.md` | Kontierungsregeln mit `regel_id` und Statusdefinition |
 | `bilanz.md` | Kür: vorläufige Bilanz 31.12.2026 und Antwort auf die Kür-Frage |
-| `pruefung-rechnungsnummern.md` | Prüfprotokoll: Sind die viermal nummerierten Belege dieselben Rechnungen? (Ja, Kopien mit verschobenem Datum) |
+| `pruefung-rechnungsnummern.md` | Prüfprotokoll: Sind die viermal nummerierten Belege dieselben Rechnungen? Ja, es sind Kopien mit verschobenem Datum, sie sind seit 30.11.2026 als Nullbuchung geführt. |
 | `offene-fragen.md` | **Laufend gepflegt:** offene Mandantenfragen, Fragezeichen in der Lösung, Entscheidungen für den Auftraggeber |
 
 ## Die acht Zahlen
 
 | # | Größe | Wert |
 |---|---|---:|
-| 1 | Belege / gebucht / beanstandet | 271 / 271 / 12 (zusätzlich 143 „offen“) |
-| 2 | Umsatzerlöse 8400 | 91.860,58 € |
-| 3 | Material 3400 | 165.564,29 € |
-| 4 | Vorsteuer 1576 | 32.144,69 € |
-| 5 | Umsatzsteuer 1776 | 17.453,48 € |
-| 6 | USt-Zahllast | −14.691,21 € (Erstattung) |
-| 7 | Vorläufiges Ergebnis | −95.460,92 € |
+| 1 | Belege / gebucht / beanstandet | 271 / 124 / 153 |
+| 2 | Umsatzerlöse 8400 | 45.269,65 € |
+| 3 | Material 3400 | 70.458,98 € |
+| 4 | Vorsteuer 1576 | 13.747,07 € |
+| 5 | Umsatzsteuer 1776 | 8.601,23 € |
+| 6 | USt-Zahllast | −5.145,84 € (Erstattung) |
+| 7 | Vorläufiges Ergebnis | −46.578,12 € |
 | 8 | Auffälligkeiten | 13 |
 
 ## Präsentation (5 Minuten) – Stichpunkte
 
-1. **Zahlen:** siehe oben. Zentrale Erkenntnis: Das Ergebnis wird zur Hälfte von viermal verwendeten Rechnungsnummern bestimmt. Ohne die Wiederholungen läge es bei rund −46,6 Tsd. €. Eine Inventur fehlt.
-2. **Grafik:** Verkauf und Einkauf je Monat. Der Einkauf liegt in fast jedem Monat über dem Verkauf. Juni, September und Dezember sind leer.
+1. **Zahlen:** siehe oben. Zentrale Erkenntnis: 147 der 271 Belege sind Kopien mit verschobenem Datum. Erkannt wurde das am identischen Inhalt und an rückwärts laufenden Nummern. Nach der Bereinigung halbiert sich der Verlust von −95,5 auf −46,6 Tsd. €. Eine Inventur fehlt weiterhin.
+2. **Grafik:** Verkauf und Einkauf je Monat. Das Geschäft konzentriert sich auf das erste Quartal (73 % des Umsatzes, 88 % des Einkaufs). Ab April gibt es kaum noch Belege, Juni, September und Dezember sind leer.
 3. **Top-3-Auffälligkeiten:**
-   - Wohnraum-Mietvertrag mit vGA-Risiko (19.920 €)
-   - doppelte Lieferanten-Rechnungsnummern (97.981 € Aufwand, 18.616 € Vorsteuer)
-   - doppelte eigene Rechnungsnummern (46.591 € Umsatz)
+   - 147 Rechnungskopien: 46.591 € Umsatz und 97.981 € Aufwand nicht gebucht, § 14c-Risiko 8.852 €
+   - Wohnraum-Mietvertrag mit vGA-Risiko (19.920 €, entspricht 44 % des Umsatzes)
+   - Eigenkapital negativ (−6.578 €), § 49 Abs. 3 GmbHG
 4. **Wo die KI in die Irre führen kann:**
    - Kopierer „Bürobedarf“ wird naheliegend auf 4930 oder 0480 (GWG) gebucht. Richtig ist 0490 mit AfA, weil der Preis je Gerät 899,99 € über 800 € liegt.
    - Die Mietvertrags-PDF wird schnell als „Miete 4210, fertig“ gebucht. Der Vertrag betrifft aber Wohnraum.
-   - Die naive Dublettenprüfung (gleiche Datei, gleiches Datum) findet nichts. Erst die Prüfung „gleicher Lieferant + gleiche Nummer“ zeigt die Quartalskopien.
+   - Die naive Dublettenprüfung (gleiche Datei, gleiches Datum) findet nichts. Erst die Prüfung „gleicher Aussteller + gleiche Nummer“ zeigt die Quartalskopien. Ob es Kopien oder echte Folgelieferungen sind, zeigt erst der Feldvergleich und der Abgleich mit dem Nummernkreis.
 
 ## Vorgehen und genutzte Skills
 

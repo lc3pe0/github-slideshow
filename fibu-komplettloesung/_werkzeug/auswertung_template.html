@@ -85,7 +85,7 @@ footer{color:var(--ink-2);font-size:12px;margin-top:24px}
 <header>
   <div>
     <h1>Ihr Geschäftsjahr 2026 auf einen Blick</h1>
-    <p class="sub">Muster zu Testzwecken GmbH · Küchen- und Möbelschreinerei · vorläufige Auswertung aus 271 Belegen, Stand 30.11.2026</p>
+    <p class="sub">Muster zu Testzwecken GmbH · Küchen- und Möbelschreinerei · vorläufige Auswertung aus 271 Belegen, davon 124 gebucht, Stand 30.11.2026</p>
   </div>
   <button class="theme" id="themeBtn" type="button">Hell / Dunkel</button>
 </header>
@@ -94,14 +94,14 @@ footer{color:var(--ink-2);font-size:12px;margin-top:24px}
   <div>
     <div class="label">Vorläufiges Ergebnis 2026</div>
     <div class="big" id="heroVal"></div>
-    <p>Auf dem Papier ein Verlust. Hauptgrund: Sie haben für <strong id="heroMat"></strong> Material eingekauft, aber nur für <strong id="heroUms"></strong> verkauft. Was davon noch im Lager liegt, wissen wir ohne Inventur nicht – es würde den Verlust verringern.</p>
+    <p>Auf dem Papier ein Verlust. Sie haben für <strong id="heroMat"></strong> Material eingekauft, aber nur für <strong id="heroUms"></strong> verkauft, dazu kommen 19.920 € Miete. Was vom Material noch im Lager liegt, wissen wir ohne Inventur nicht. Es würde den Verlust verringern. 147 Rechnungskopien haben wir nicht mitgezählt.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </section>
 
 <section class="card">
   <h2>Verkauf und Materialeinkauf je Monat</h2>
-  <p class="desc">Nettobeträge ohne Umsatzsteuer. In fast jedem Monat übersteigt der Einkauf den Verkauf. Für Juni, September und Dezember liegt kein einziger Beleg vor.</p>
+  <p class="desc">Nettobeträge ohne Umsatzsteuer. Im ersten Quartal haben Sie viel eingekauft und verkauft, ab April nur noch wenig. Für Juni, September und Dezember liegt kein einziger Beleg vor.</p>
   <div class="legend"><span><i style="background:var(--s1)"></i>Verkauf (Erlöse)</span><span><i style="background:var(--s2)"></i>Materialeinkauf</span></div>
   <div class="chart" id="cMonth"></div>
   <details><summary>Als Tabelle anzeigen</summary><div class="tablewrap" id="tMonth"></div></details>
@@ -109,7 +109,7 @@ footer{color:var(--ink-2);font-size:12px;margin-top:24px}
 
 <section class="card">
   <h2>Wofür das Geld ausgegeben wurde</h2>
-  <p class="desc">Alle Aufwendungen 2026, netto. Das Material macht fast neun Zehntel aus, danach folgt die Miete.</p>
+  <p class="desc">Alle Aufwendungen 2026, netto. Das Material macht drei Viertel aus, die Miete gut ein Fünftel.</p>
   <div class="chart" id="cCost"></div>
   <details><summary>Als Tabelle anzeigen</summary><div class="tablewrap" id="tCost"></div></details>
 </section>
@@ -166,10 +166,10 @@ document.getElementById('heroMat').textContent = eur(num(DATA.material));
 document.getElementById('heroUms').textContent = eur(num(DATA.umsatz));
 const zl = num(DATA.zahllast);
 const tiles = [
-  ['Verkauf (Erlöse netto)', eur(num(DATA.umsatz)), DATA.belege_ar+' Ausgangsrechnungen'],
+  ['Verkauf (Erlöse netto)', eur(num(DATA.umsatz)), '52 Ausgangsrechnungen, ohne 66 Kopien'],
   ['Materialeinkauf netto', eur(num(DATA.material)), 'ohne Lagerbestand am Jahresende'],
   [zl<0?'Umsatzsteuer: Erstattung':'Umsatzsteuer: Zahllast', eur(Math.abs(zl)), 'Vorsteuer übersteigt die Umsatzsteuer'],
-  ['Offene Fragen an Sie', String(DATA.anzahl_auffaelligkeiten), (DATA.belege_status.beanstandet||0)+' Belege beanstandet'],
+  ['Offene Fragen an Sie', String(DATA.anzahl_auffaelligkeiten), (DATA.belege_status.beanstandet||0)+' Belege beanstandet, davon 147 Kopien'],
 ];
 document.getElementById('tiles').innerHTML = tiles.map(t=>`<div class="tile"><div class="l">${t[0]}</div><div class="v">${t[1]}</div><div class="n">${t[2]}</div></div>`).join('');
 
@@ -225,8 +225,8 @@ function hbars(id, tid, items, colName){
 (function(){
   const A=DATA.aufwand; const items=[
     ['Material (Holz, Platten, Lacke)',num(A['3400'])],['Miete Wohnung + Stellplatz',num(A['4210'])],
-    ['Grundsteuer',num(A['4340'])],['Abschreibung Kopierer',num(A['4830'])],
-    ['Straßenreinigung, Müll',num(A['4980'])],['Kraftstoff',num(A['4530'])]];
+    ['Grundsteuer',num(A['4340'])],['Straßenreinigung, Müll',num(A['4980'])],
+    ['Abschreibung Kopierer',num(A['4830'])],['Kraftstoff',num(A['4530'])]];
   const W=960,rowH=34,L=240,R=96,H=items.length*rowH+4, box=document.getElementById('cCost'), tip=tipFor(box);
   const max=items[0][1]; const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Aufwand nach Art'},box);
   items.forEach(([n,v],i)=>{const y=4+i*rowH, w=(W-L-R)*v/max;

@@ -1,38 +1,36 @@
 # Kennzahlen 2026 – Muster zu Testzwecken GmbH
 
+Stand nach Umbuchung der 147 Rechnungskopien (Entscheidung N2, 30.11.2026).
+
 | # | Größe | Wert |
 |---|---|---:|
-| 1 | Verarbeitete Belege / davon gebucht / davon beanstandet | **271 / 271 / 12** |
-| 2 | Umsatzerlöse (Konto 8400) | **91.860,58 €** |
-| 3 | Wareneingang / Fertigungsmaterial (Konto 3400) | **165.564,29 €** |
-| 4 | Summe abziehbare Vorsteuer (Konto 1576) | **32.144,69 €** |
-| 5 | Summe Umsatzsteuer (Konto 1776) | **17.453,48 €** |
-| 6 | Umsatzsteuer-Zahllast 2026 (1776 − 1576) | **−14.691,21 €** (Vorsteuerüberhang = Erstattungsanspruch) |
-| 7 | Vorläufiges Ergebnis (Erträge ./. Aufwendungen) | **−95.460,92 €** |
+| 1 | Verarbeitete Belege / davon gebucht / davon beanstandet | **271 / 124 / 153** |
+| 2 | Umsatzerlöse (Konto 8400) | **45.269,65 €** |
+| 3 | Wareneingang / Fertigungsmaterial (Konto 3400) | **70.458,98 €** |
+| 4 | Summe abziehbare Vorsteuer (Konto 1576) | **13.747,07 €** |
+| 5 | Summe Umsatzsteuer (Konto 1776) | **8.601,23 €** |
+| 6 | Umsatzsteuer-Zahllast 2026 (1776 − 1576) | **−5.145,84 €** (Vorsteuerüberhang = Erstattungsanspruch) |
+| 7 | Vorläufiges Ergebnis (Erträge ./. Aufwendungen) | **−46.578,12 €** |
 | 8 | Anzahl gefundener Auffälligkeiten | **13** |
 
 ## Erläuterungen
 
-**Zu 1:** Alle 271 Belege sind im Journal gebucht (288 Buchungssätze, 846 Zeilen). Statusverteilung je Beleg:
+**Zu 1:** Alle 271 Belege stehen im Journal (285 Buchungssätze, 693 Zeilen). „Gebucht“ heißt hier: mit Wirkung auf Ergebnis, Bilanz oder Umsatzsteuer. Das sind 124 Belege: 52 AR, 70 ER und 2 PDF. Die 147 Kopien sind als Nullbuchung mit Verweis auf das Original erfasst. Statusverteilung je Beleg:
 
-| Status | Belege |
-|---|---:|
-| gebucht | 116 |
-| offen (gebucht, Rückfrage) | 143 |
-| beanstandet (gebucht unter Vorbehalt) | 12 |
+| Status | Belege | davon |
+|---|---:|---|
+| gebucht | 116 | Standardfälle |
+| offen | 2 | Tankbeleg (A9), Farben-Fritzebeispiel Rg. 2001 (A10) |
+| beanstandet | 153 | 147 Kopien (66 AR, 81 ER, A2/A3), Mietvertrag (A1), Grundabgabenbescheid (A7), 2 × Dietrich Tonexempel (A8), 2 × Kopierer (A6) |
 
-Die 12 beanstandeten Belege sind: Mietvertrag, Grundabgabenbescheid, 5 × Dietrich Tonexempel (falscher Empfänger) und 5 × Bürobedarf Test (Kopierer). Die 143 offenen Belege setzen sich so zusammen:
+Von den 153 beanstandeten Belegen sind also 6 mit Wirkung gebucht (unter Vorbehalt), die 147 Kopien nicht.
 
-- 141 Wiederholungen von Rechnungsnummern: 66 AR und 75 ER. 6 weitere Wiederholungen bei Dietrich und den Kopierern sind bereits beanstandet.
-- die erste Tankrechnung
-- die erste Rechnung 2001 von Farben-Fritzebeispiel
+**Zu 3:** Der gesamte Wareneingang aus den 70 Original-ER beträgt 73.217,47 € netto. Davon sind 2.699,97 € Kopierer (aktiviert auf 0490) und 58,52 € Kraftstoff (4530), die nicht auf 3400 gehen.
 
-Die übrigen Tankbelege, Rechnungen 2001 und Spanexempel 6831 (August) sind zugleich Wiederholungen.
+**Zu 4:** Nicht enthalten sind 164,26 € Vorsteuer aus den Rechnungen an „Muster GmbH“. Sie sind auf dem neuen Konto 1548 zurückgestellt, bis die Rechnungen berichtigt sind.
 
-**Zu 3:** Der gesamte Wareneingang aus den ER beträgt 171.198,31 € netto. Davon sind 5.399,94 € Kopierer (aktiviert auf 0490) und 234,08 € Kraftstoff (4530), die nicht auf 3400 gehen.
+**Zu 6:** Die Zahl ist negativ, d. h. ein Erstattungsanspruch gegenüber dem Finanzamt. Nach Berichtigung der Dietrich-Rechnungen beträgt die Erstattung 5.310,10 €. **Risiko:** Wurden die 66 Ausgangs-Kopien an Kunden verschickt, schuldet die GmbH zusätzlich bis zu 8.852,25 € USt (§ 14c Abs. 2 UStG). Aus der Erstattung würde dann eine Zahllast von 3.706,41 €.
 
-**Zu 4:** Nicht enthalten sind 383,02 € Vorsteuer aus den Rechnungen an „Muster GmbH“. Sie sind auf dem neuen Konto 1548 zurückgestellt, bis die Rechnungen berichtigt sind.
-
-**Zu 6:** Die Zahl ist negativ, d. h. ein Erstattungsanspruch gegenüber dem Finanzamt. Nach Berichtigung der Dietrich-Rechnungen erhöht sich die Erstattung auf 15.074,23 €.
+**Zu 7:** Vor der Umbuchung lag das Ergebnis bei −95.460,92 €. Die Differenz von 48.882,80 € entfällt vollständig auf die nicht gebuchten Kopien.
 
 **Zu 8:** Die 13 Auffälligkeiten sind im Mandantenschreiben einzeln nummeriert (A1–A13).

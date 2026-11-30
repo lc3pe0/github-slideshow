@@ -95,8 +95,8 @@ def buche(datum, belegnr, datei, posten, text, regel, begr, status):
     assert s == h, (datei, s, h)
     for konto, soll, haben, zusatz in posten:
         zeilen.append(dict(buchung_id=bid, datum=datum, belegnr=belegnr, belegdatei=datei, konto=konto,
-                           kontobezeichnung=KONTEN[konto], soll=de(soll) if soll else '',
-                           haben=de(haben) if haben else '', buchungstext=text.replace(';', ','), regel_id=regel,
+                           kontobezeichnung=KONTEN[konto], soll=de(soll) if soll is not None else '',
+                           haben=de(haben) if haben is not None else '', buchungstext=text.replace(';', ','), regel_id=regel,
                            begruendung=(begr + (f' {zusatz}' if zusatz else '')).replace(';', ','), status=status))
     alt = belegstatus.get(datei)
     if alt is None or RANG[status] > RANG[alt]:
@@ -107,20 +107,56 @@ def de_datum(iso):
     return f"{iso[8:10]}.{iso[5:7]}.{iso[0:4]}"
 
 
+# ---------------- Kopien (Rechnungsnummer bereits verwendet) ----------------
+# Pruefung: _werkzeug/pruef_kopien.py / pruefung-rechnungsnummern.md – alle Wiederholungen sind bytegleich zum
+# Original bis auf Rechnungs-, Liefer- und Faelligkeitsdatum (+3/+6/+9 Monate). Keine eigenen Geschaeftsvorfaelle.
+# Entscheidung N2 (Auftraggeber, 30.11.2026): als Nullbuchung mit Status 'beanstandet' fuehren.
+def nummer(x):
+    z = ''.join(c for c in x if c.isdigit())
+    return int(z) if z else None
+
+
+def rueckwaerts(d):
+    """Hoechste Nummer, die derselbe Aussteller vor diesem Datum vergeben hat, falls groesser als die eigene."""
+    pool = ar if d['typ'] == 'AR' else [x for x in er if x['lieferant'] == d['lieferant']]
+    frueher = [x['nr'] for x in pool if x['datum'] < d['datum'] and nummer(x['nr']) > nummer(d['nr'])]
+    return max(frueher, key=nummer) if frueher else None
+
+
+def kopie(d, konto_soll, konto_haben, art):
+    o = d['nr_erste']
+    begr = (f"Kopie der Rechnung {d['nr']} vom {de_datum(o['datum'])} (Datei {o['datei']}): Inhalt bytegleich, nur "
+            f"Rechnungs-, Liefer- und Fälligkeitsdatum um {d['nr_index'] * 3} Monate verschoben"
+            + (f", Nummer liegt unter der bereits zuvor vergebenen Nr. {rueckwaerts(d)} desselben Ausstellers" if rueckwaerts(d) else "")
+            + ". Kein eigener Geschäftsvorfall nachgewiesen (Belegprinzip "
+            "§ 238 Abs. 1 HGB, § 146 Abs. 1 AO). Nullbuchung ohne Erfolgs- und USt-Wirkung, "
+            f"Belegbetrag {de(d['brutto'])} brutto / {de(d['netto'])} netto nur nachrichtlich.")
+    if d['faellig'] and (d['faellig'] < d['datum'] or (d['typ'] == 'AR' and d['faellig'][:7] == d['datum'][:7])):
+        begr += f" Zusätzlich passt die Fälligkeit {de_datum(d['faellig'])} nicht zum Datumsmuster der übrigen Exemplare."
+    if d['typ'] == 'AR':
+        begr += (" Falls an den Kunden versandt: ausgewiesene USt von "
+                 f"{de(d['ust'])} EUR wird nach § 14c Abs. 2 UStG bis zur Berichtigung geschuldet – Rückfrage.")
+    else:
+        begr += " Keine Vorsteuer (§ 15 Abs. 1 Nr. 1 UStG: keine nachgewiesene Leistung). Zahlung? Abgleich mit Bank."
+    regel = 'AR-KOPIE' if d['typ'] == 'AR' else 'ER-KOPIE'
+    partner = d['kunde'] if d['typ'] == 'AR' else d['lieferant']
+    vorgaenge.append((d['datum'], 0 if d['typ'] == 'AR' else 1, lambda: buche(
+        d['datum'], d['nr'], d['datei'], [(konto_soll, D('0'), None, ''), (konto_haben, None, D('0'), '')],
+        f"{d['typ']} {d['nr']} {partner} – Kopie {art}, nicht gebucht", regel, begr, 'beanstandet')))
+
+
 # ---------------- Ausgangsrechnungen ----------------
 vorgaenge = []
 for d in ar:
     text = f"AR {d['nr']} {d['kunde']}"
-    if d['nr_index'] == 0:
-        regel, status = 'AR-19', 'gebucht'
-        begr = 'Ausgangsrechnung 19 % USt, Soll-Versteuerung (§ 13 Abs. 1 Nr. 1a UStG), Forderung zum Rechnungsdatum.'
-        if d['nr_anzahl'] > 1:
-            begr += f" Rechnungsnummer wird im Jahr {d['nr_anzahl']}-mal verwendet, dies ist die erste Verwendung."
-    else:
-        regel, status = 'AR-19-NR', 'offen'
-        begr = (f"Ausgangsrechnung 19 % USt gebucht, aber Rechnungsnummer {d['nr']} bereits am "
-                f"{de_datum(d['nr_erste']['datum'])} verwendet (Datei {d['nr_erste']['datei']}). "
-                "Einmaligkeit nach § 14 Abs. 4 Nr. 4 UStG verletzt; Rückfrage, ob echte Folgelieferung.")
+    if d['nr_index'] > 0:
+        kopie(d, '1400', '8400', 'Ausgangsrechnung')
+        continue
+    regel, status = 'AR-19', 'gebucht'
+    begr = 'Ausgangsrechnung 19 % USt, Soll-Versteuerung (§ 13 Abs. 1 Nr. 1a UStG), Forderung zum Rechnungsdatum.'
+    if d['nr_anzahl'] > 1:
+        begr += (f" Rechnungsnummer erscheint im Bestand noch {d['nr_anzahl'] - 1}-mal als Kopie mit verschobenem "
+                 "Datum (dort Nullbuchung).")
     vorgaenge.append((d['datum'], 0, lambda d=d, text=text, regel=regel, begr=begr, status=status: buche(
         d['datum'], d['nr'], d['datei'], [
             ('1400', d['brutto'], None, ''),
@@ -134,10 +170,14 @@ anlagen = []
 for d in er:
     text = f"ER {d['nr']} {d['lieferant']}"
     pos_namen = ', '.join(sorted({p['name'] for p in d['pos']}))
-    wiederholt = d['nr_index'] > 0
-    hinweis_nr = (f" Rechnungsnummer {d['nr']} dieses Lieferanten bereits am {de_datum(d['nr_erste']['datum'])} "
-                  f"mit identischem Inhalt (Datei {d['nr_erste']['datei']}) – Doppelerfassung möglich, Rückfrage.") if wiederholt else ''
-    status = 'offen' if wiederholt else 'gebucht'
+    if d['nr_index'] > 0:
+        ist_kopierer = d['lieferant'] == 'Bürobedarf Test'
+        ist_tank = d['lieferant'] == 'Mustertankstelle Schmidt'
+        kopie(d, '0490' if ist_kopierer else ('4530' if ist_tank else '3400'), '1600', 'Eingangsrechnung')
+        continue
+    hinweis_nr = (f" Rechnungsnummer {d['nr']} erscheint im Bestand noch {d['nr_anzahl'] - 1}-mal als Kopie mit "
+                  "verschobenem Datum (dort Nullbuchung).") if d['nr_anzahl'] > 1 else ''
+    status = 'gebucht'
 
     if d['lieferant'] == 'Bürobedarf Test' and all('kopier' in p['name'].lower() for p in d['pos']):
         # Kopiergeraete: je Stueck > 800 EUR netto -> kein GWG, aktivieren
@@ -146,8 +186,8 @@ for d in er:
         regel = 'ER-ANL'
         begr = (f"{int(stueck)} Digitalkopiergerät(e) à {de(stueckpreis)} EUR netto. Selbständig nutzbares bewegliches "
                 "Anlagegut; Anschaffungskosten je Gerät über 800 EUR, daher kein GWG (§ 6 Abs. 2 EStG) und kein Bürobedarf – "
-                "Aktivierung (§ 246, § 253 Abs. 1 HGB). Vorsteuer § 15 Abs. 1 Nr. 1 UStG. Beanstandet: insgesamt 6 Kopierer "
-                "in einem Jahr für eine Schreinerei unplausibel, Rechnungsnr. 1088 viermal verwendet – Existenz der Geräte nachweisen."
+                "Aktivierung (§ 246, § 253 Abs. 1 HGB). Vorsteuer § 15 Abs. 1 Nr. 1 UStG. Beanstandet: Existenz und betriebliche Nutzung "
+                "der Geräte nachweisen (3 Kopierer im Jahr für eine Schreinerei ungewöhnlich)."
                 + hinweis_nr)
         anlagen.append(d)
         vorgaenge.append((d['datum'], 1, lambda d=d, text=text, begr=begr: buche(
@@ -176,7 +216,7 @@ for d in er:
             text + ' Material', 'ER-MAT-EMPF', begr, 'beanstandet')))
         continue
 
-    regel = 'ER-MAT-NR' if wiederholt else 'ER-MAT'
+    regel = 'ER-MAT'
     begr = (f"Fertigungsmaterial ({pos_namen}), 19 % Vorsteuer abziehbar (§ 15 Abs. 1 Nr. 1 UStG). "
             "Verbrauch/Bestand mangels Inventur nicht abgegrenzt.") + hinweis_nr
     if d['faellig'] and d['faellig'] < d['datum']:
@@ -273,10 +313,12 @@ stat = collections.Counter(belegstatus.values())
 
 lieferanten = collections.defaultdict(lambda: D('0'))
 for d in er:
-    lieferanten[d['lieferant']] += d['netto']
+    if d['nr_index'] == 0:
+        lieferanten[d['lieferant']] += d['netto']
 kunden = collections.defaultdict(lambda: D('0'))
 for d in ar:
-    kunden[d['kunde']] += d['netto']
+    if d['nr_index'] == 0:
+        kunden[d['kunde']] += d['netto']
 
 zahlen = dict(
     belege=len(alle_belege), belege_ar=len(ar), belege_er_xml=len(er), belege_pdf=len(pdfs),
@@ -291,6 +333,9 @@ zahlen = dict(
             for m, v in sorted(monat.items())},
     lieferanten={k: str(v) for k, v in sorted(lieferanten.items(), key=lambda x: -x[1])},
     kunden={k: str(v) for k, v in sorted(kunden.items(), key=lambda x: -x[1])},
+    belege_erfolgswirksam=sum(1 for d in ar + er if d['nr_index'] == 0) + len(pdfs),
+    ar_kopien_brutto=str(sum(d['brutto'] for d in ar if d['nr_index'] > 0)),
+    er_kopien_brutto=str(sum(d['brutto'] for d in er if d['nr_index'] > 0)),
     ar_nr_wiederholt=sum(1 for d in ar if d['nr_index'] > 0), ar_nr_gruppen=sum(1 for d in ar if d['nr_index'] == 0 and d['nr_anzahl'] > 1),
     er_nr_wiederholt=sum(1 for d in er if d['nr_index'] > 0), er_nr_gruppen=sum(1 for d in er if d['nr_index'] == 0 and d['nr_anzahl'] > 1),
     ar_wiederholt_netto=str(sum(d['netto'] for d in ar if d['nr_index'] > 0)),

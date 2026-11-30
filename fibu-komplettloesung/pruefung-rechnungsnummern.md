@@ -76,9 +76,9 @@ Ohne Kopien bleiben **52 verschiedene Ausgangsrechnungsnummern: 20JJ03046 bis 20
 4. **Nicht völlig auszuschließen** ist eine „Abo-Lieferung“ mit fehlerhaftem Rechnungsprogramm beim Aussteller. Dagegen sprechen Prüfung 3 und 4 deutlich, und der Mandant müsste Lieferscheine und Zahlungen nachweisen.
 5. **Hinweis für den Workshop:** Das Muster passt dazu, dass die DATEV-Testbelege für Januar bis März quartalsweise fortgeschrieben wurden, um ein Geschäftsjahr zu füllen. Ob das von den Autoren als Auffälligkeit gedacht ist oder nur als Bauweise des Datensatzes, lässt sich aus den Belegen nicht ableiten. Fachlich ist der Befund in beiden Fällen derselbe.
 
-## Auswirkung, wenn die Kopien nicht gebucht werden
+## Auswirkung der Umbuchung
 
-| Größe | aktuell (alle gebucht) | ohne Kopien | Differenz |
+| Größe | vorher (alle gebucht) | ohne Kopien (jetzt) | Differenz |
 |---|---:|---:|---:|
 | Belege mit Buchung | 271 | 124 (52 AR, 70 ER, 2 PDF) | −147 |
 | Umsatzerlöse 8400 | 91.860,58 | 45.269,65 | −46.590,93 |
@@ -101,8 +101,12 @@ Folgewirkungen auf andere Auffälligkeiten:
 - **A10 Farben-Fritzebeispiel 2001:** Die Frage der Doppellieferung bleibt für die Originale vom 14.02. und 16.02. bestehen.
 - **A12 Eigenkapital:** −6.578,12 € statt −55.460,92 €. Das ist weiterhin mehr als die Hälfte des Stammkapitals, § 49 Abs. 3 GmbHG bleibt einschlägig.
 
-## Empfehlung
+## Empfehlung und Umsetzung
 
 Die 147 Kopien **nicht als Geschäftsvorfälle buchen**. Sie erhalten im Journal den Status `beanstandet` und eine Nullbuchung bzw. einen Verweis auf das Original, damit jeder Beleg im Journal auffindbar bleibt (Belegfunktion). Den Mandanten fragen wir, ob die Dokumente an Kunden bzw. von Lieferanten tatsächlich versandt wurden (§ 14c UStG) und wer sie erzeugt hat.
 
-**Diese Umbuchung ist noch nicht durchgeführt.** Sie ändert alle Pflichtzahlen und ist deshalb als Entscheidung N2 in `offene-fragen.md` vermerkt.
+**Umgesetzt am 30.11.2026** nach Freigabe durch den Auftraggeber (Entscheidung N2):
+
+- Regeln `AR-KOPIE` und `ER-KOPIE`, je Kopie eine Nullbuchung mit Verweis auf die Originaldatei.
+- Bei den 139 Kopien mit rückwärts laufender Nummer nennt die Begründung zusätzlich die zuvor vergebene höhere Nummer.
+- Alle Abgabedateien zeigen jetzt die Werte der Spalte „ohne Kopien“.

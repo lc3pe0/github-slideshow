@@ -10,7 +10,7 @@ Grundlagen: Kontenplan laut Aufgabe (angelehnt an SKR03), Soll-Versteuerung, vol
 | Zeitraum | 03.01.2026 – 22.11.2026; **keine Belege im Juni, September, Dezember** |
 | Steuersätze | ausschließlich 19 % (Kategorie S), keine Gutschriften, keine Fremdwährung |
 | Rechnerische Prüfung | In jedem Beleg ist netto + USt = brutto, und die Summe der Positionen ergibt den Nettobetrag. Abweichungen gibt es nur bei Menge × Einzelpreis gegenüber dem Positionsbetrag, um 1–2 Cent (Rundung der Einzelpreise). |
-| Struktur | 22 AR- und 27 ER-Rechnungsnummern kommen je **viermal** mit identischem Inhalt vor (Quartalsabstand) |
+| Struktur | 22 AR- und 27 ER-Rechnungsnummern kommen je **viermal** vor. Die Prüfung (`pruefung-rechnungsnummern.md`) ergibt: Die Exemplare 2–4 sind Kopien mit verschobenem Datum. Seit dem 30.11.2026 werden sie als Nullbuchung geführt (Entscheidung N2). |
 
 ## Statusdefinition
 
@@ -21,20 +21,19 @@ Grundlagen: Kontenplan laut Aufgabe (angelehnt an SKR03), Soll-Versteuerung, vol
 | `offen` | gebucht, aber Rückfrage beim Mandanten erforderlich (Ergebnis kann sich ändern) |
 | `beanstandet` | Beleg oder Sachverhalt formell/materiell mangelhaft; Buchung nur unter Vorbehalt bzw. mit zurückgestellter Vorsteuer; im Mandantenschreiben beanstandet |
 
-Hat ein Beleg mehrere Buchungssätze, zählt für die Belegstatistik der schwerste Status.
+Hat ein Beleg mehrere Buchungssätze, zählt für die Belegstatistik der schwerste Status. `beanstandet` umfasst sowohl unter Vorbehalt gebuchte Belege (6) als auch nicht gebuchte Kopien mit Nullbuchung (147).
 
 ## Regeln
 
 | regel_id | Sachverhalt | Buchungssatz | Rechtsgrundlage / Begründung | Status |
 |---|---|---|---|---|
 | **AR-19** | Ausgangsrechnung 19 %, Rechnungsnummer erstmals verwendet | 1400 an 8400 (netto) + 1776 (USt) | Soll-Versteuerung § 13 Abs. 1 Nr. 1a UStG; Realisation bei Lieferung § 252 Abs. 1 Nr. 4 HGB | gebucht |
-| **AR-19-NR** | Ausgangsrechnung mit bereits verwendeter Rechnungsnummer | wie AR-19 | Lieferung laut Beleg erfolgt, USt wird geschuldet; Einmaligkeit der Nummer (§ 14 Abs. 4 Nr. 4 UStG) verletzt → Rückfrage | offen |
+| **AR-KOPIE** | Kopie einer früheren Ausgangsrechnung: bytegleich bis auf Rechnungs-, Liefer- und Fälligkeitsdatum (+3/+6/+9 Monate) | **Nullbuchung** 1400 0,00 an 8400 0,00, Verweis auf die Originaldatei | Kein eigener Geschäftsvorfall (Belegprinzip § 238 Abs. 1 HGB, § 146 Abs. 1 AO, keine Realisation § 252 Abs. 1 Nr. 4 HGB). Bei Versand an Kunden USt-Risiko § 14c Abs. 2 UStG | beanstandet |
 | **ER-MAT** | Eingangsrechnung Holz, Platten, Furnier, Lacke, Lasuren (erste Verwendung der Nummer) | 3400 (netto) + 1576 (VSt) an 1600 | Materialaufwand § 275 Abs. 2 Nr. 5a HGB; Vorsteuer § 15 Abs. 1 Nr. 1 UStG | gebucht |
-| **ER-MAT-NR** | wie ER-MAT, Lieferant hat Nummer + Inhalt bereits früher berechnet | wie ER-MAT | Doppelerfassung nicht auszuschließen → Abgleich mit Bank/Lieferschein | offen |
+| **ER-KOPIE** | Kopie einer früheren Eingangsrechnung, Merkmale wie AR-KOPIE | **Nullbuchung** Aufwands- bzw. Anlagekonto 0,00 an 1600 0,00, Verweis auf das Original | Kein Aufwand, keine Vorsteuer (§ 15 Abs. 1 Nr. 1 UStG: Leistung nicht nachgewiesen). Zahlung per Bankabgleich klären | beanstandet |
 | **ER-MAT-PREIS** | Farben-Fritzebeispiel Rg. 2001: gleiche Mengen wie Rg. 1895 zwei Tage zuvor, höherer Preis | wie ER-MAT | Doppellieferung / Preisabweichung klären | offen |
-| **ER-MAT-DAT** | Fälligkeitsdatum vor Rechnungsdatum (Holzhandel Spanexempel 6831, 03.08.2026) | wie ER-MAT | Formfehler, Plausibilität Rechnungsdatum | offen |
 | **ER-MAT-EMPF** | Leistungsempfänger falsch bezeichnet („Muster GmbH“) | 3400 + **1548** an 1600 | § 14 Abs. 4 Nr. 1 UStG; Vorsteuer erst nach Berichtigung (§ 31 Abs. 5 UStDV) – bis dahin zurückgestellt, nicht in der Zahllast | beanstandet |
-| **ER-ANL** | Kopiergerät(e), je Stück 899,99 € netto | 0490 + 1576 an 1600 | Selbständig nutzbares, bewegliches Anlagegut > 800 € → kein GWG (§ 6 Abs. 2 EStG), Aktivierung § 246 Abs. 1, § 253 Abs. 1 HGB; **nicht** 4930 Bürobedarf, **nicht** 0480 GWG | beanstandet (6 Geräte unplausibel) |
+| **ER-ANL** | Kopiergerät(e), je Stück 899,99 € netto | 0490 + 1576 an 1600 | Selbständig nutzbares, bewegliches Anlagegut > 800 € → kein GWG (§ 6 Abs. 2 EStG), Aktivierung § 246 Abs. 1, § 253 Abs. 1 HGB; **nicht** 4930 Bürobedarf, **nicht** 0480 GWG | beanstandet (Existenz der 3 Geräte nachweisen) |
 | **AFA-BGA** | Abschreibung der aktivierten Kopierer zum 31.12. | 4830 an 0490 | Linear, ND 7 Jahre (AfA-Tabelle AV, Kopiergeräte), monatsgenau ab Anschaffungsmonat (§ 253 Abs. 3 HGB, § 7 Abs. 1 S. 4 EStG) | geklaert |
 | **ER-KFZ** | Tankstellenbeleg (Benzin) | 4530 + 1576 an 1600 | Laufende Kfz-Kosten; kein Fahrzeug im Bestand erkennbar → Rückfrage | offen |
 | **DB-MIETE** | Mietvertrag, Monatsmiete 1.660 € (Sollstellung zum Monatsersten, 12×) | 4210 an 1600 | Wohnraummiete umsatzsteuerfrei § 4 Nr. 12a UStG, keine Option möglich (§ 9 Abs. 2 UStG) → keine Vorsteuer; Wohnraum „zu Wohnzwecken“ → vGA-Risiko § 8 Abs. 3 S. 2 KStG | beanstandet |
