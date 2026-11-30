@@ -8,13 +8,13 @@
  {
   "lv": "crit",
   "t": "A2 · Lieferanten-Rechnungsnummern kommen viermal vor",
-  "d": "81 Eingangsrechnungen haben dieselbe Nummer und denselben Inhalt wie eine frühere Rechnung desselben Lieferanten. War das eine echte Nachbestellung, oder wurde die Rechnung doppelt erfasst?",
+  "d": "81 Eingangsrechnungen sind bis auf das Datum Kopien früherer Rechnungen, mit identischem Inhalt und rückwärts laufenden Nummern. Nach unserer Prüfung sind das keine eigenen Lieferungen.",
   "e": "97.981 € Aufwand"
  },
  {
   "lv": "crit",
   "t": "A3 · Eigene Rechnungsnummern mehrfach vergeben",
-  "d": "Sie haben 22 Ihrer Rechnungsnummern je viermal verwendet, das ergibt 66 Wiederholungen. Rechnungsnummern müssen einmalig sein. Bitte bestätigen Sie die Lieferungen.",
+  "d": "66 Ihrer Rechnungen sind Kopien von Januar- und Februar-Rechnungen mit verschobenem Datum. Ihr echter Nummernkreis 03046 bis 03097 ist ohne sie lückenlos. Wurden die Kopien an Kunden versandt (§ 14c UStG)?",
   "e": "46.591 € Umsatz"
  },
  {
@@ -67,8 +67,8 @@
  },
  {
   "lv": "warn",
-  "t": "A11 · Rechnung vor dem Ausstellungsdatum fällig",
-  "d": "Rechnung 6831 von Holzhandel Spanexempel ist auf den 03.08. datiert, aber laut Rechnung schon am 18.06. fällig.",
+  "t": "A11 · Fälligkeit passt nicht zum Rechnungsdatum",
+  "d": "Spanexempel 6831 ist auf den 03.08. datiert, aber schon am 18.06. fällig. Ihre Rechnung 20JJ03052 vom 25.07. ist schon am 26.07. fällig.",
   "e": "590 €"
  },
  {

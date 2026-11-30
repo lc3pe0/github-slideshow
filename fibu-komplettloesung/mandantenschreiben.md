@@ -38,6 +38,13 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 - **Was bedeutet das in Euro?** Die Wiederholungen umfassen **97.980,84 € Aufwand** (netto) und **18.616,38 € Vorsteuer**. Wir haben sie gebucht und mit Status „offen“ gekennzeichnet.
 - **Was brauchen wir von Ihnen?** Bitte gleichen Sie diese Rechnungen mit Ihren **Bankauszügen** und Lieferscheinen ab. Wurde jede Lieferung tatsächlich erhalten und bezahlt? Wenn ja, bitten Sie die Lieferanten um Rechnungen mit eindeutigen Nummern. Die Liste der Belege erhalten Sie von uns, sie ist im Journal mit Regel `ER-MAT-NR` markiert.
 
+> **Ergebnis unserer inhaltlichen Prüfung zu A2 und A3** (Details in `pruefung-rechnungsnummern.md`):
+> - Die Belege mit gleicher Nummer sind bis auf die drei Datumsfelder **vollständig identisch**, bis hin zu Tippfehlern und Cent-Rundungen.
+> - Die Daten sind exakt um 3, 6 und 9 Monate verschoben.
+> - 139 von 147 Kopien tragen eine Nummer, die kleiner ist als Nummern, die derselbe Aussteller vorher schon vergeben hatte.
+>
+> Wir halten diese Belege daher **nicht für eigene Lieferungen, sondern für Vervielfältigungen**. Bitte erklären Sie uns, wie diese Dokumente entstanden sind und ob sie an Kunden versandt bzw. von Lieferanten erhalten wurden.
+
 ### A3 · Ihre eigenen Rechnungsnummern sind nicht eindeutig
 
 - **Was ist uns aufgefallen?** Sie haben 22 Rechnungsnummern **je viermal** vergeben. Ein Beispiel ist 20JJ03046 an Erwin Laubangermuster über 375,50 €, am 03.01., 03.04., 03.07. und 03.10.2026, jeweils mit 5 Spülen 70 cm. Insgesamt sind **66 Ausgangsrechnungen** Wiederholungen. Hinzu kommen Unstimmigkeiten bei Ihren Rechnungen: Das Präfix „20JJ“ ist offenbar ein nicht ersetzter Platzhalter, die Nummern laufen nicht chronologisch, und es gibt einen Artikelnamen „0PRODunstabzugshaube“ (Rg. 20JJ03095).
@@ -106,11 +113,15 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 - **Was bedeutet das in Euro?** Die Preisdifferenz beträgt 420,00 € je Quartal, im Jahr also **1.680,00 €** netto. Ist Rg. 2001 eine Doppelberechnung, entfallen **19.936,00 €** Aufwand und 3.787,84 € Vorsteuer.
 - **Was brauchen wir von Ihnen?** Lieferscheine und Zahlungsnachweise für beide Rechnungen sowie die Preisvereinbarung mit Farben-Fritzebeispiel.
 
-### A11 · Rechnung, die vor ihrem Ausstellungsdatum fällig ist
+### A11 · Fälligkeitsdatum passt nicht zum Rechnungsdatum
 
-- **Was ist uns aufgefallen?** Holzhandel Spanexempel, Rg. 6831 vom **03.08.2026** über 589,82 €, nennt als Fälligkeit den **18.06.2026**.
+- **Was ist uns aufgefallen?** Zwei Rechnungen haben eine unpassende Fälligkeit:
+  - Holzhandel Spanexempel, Rg. 6831 vom **03.08.2026** über 589,82 €, ist laut Rechnung am **18.06.2026** fällig, also vor dem Ausstellungsdatum.
+  - Ihre eigene Rechnung 20JJ03052 vom **25.07.2026** ist bereits am **26.07.2026** fällig. Bei allen anderen Exemplaren dieser Rechnungsnummer beträgt das Zahlungsziel einen Monat.
+
+  Beide Belege gehören zu den Rechnungen mit viermal verwendeter Nummer (A2/A3).
 - **Warum ist das ein Problem?** Entweder ist das Rechnungsdatum falsch oder die Rechnung wurde nachträglich erstellt. Das Datum bestimmt, wann die Vorsteuer abgezogen werden darf.
-- **Was bedeutet das in Euro?** 495,65 € Aufwand und 94,17 € Vorsteuer, gebucht zum 03.08.2026.
+- **Was bedeutet das in Euro?** Bei Spanexempel 495,65 € Aufwand und 94,17 € Vorsteuer, gebucht zum 03.08.2026. Bei 20JJ03052 hat die Abweichung keine Ergebniswirkung.
 - **Was brauchen wir von Ihnen?** Bitte lassen Sie das Datum beim Lieferanten bestätigen oder korrigieren.
 
 ### A12 · Eigenkapital rechnerisch aufgezehrt
@@ -143,7 +154,7 @@ Diese Zahlen sind ausdrücklich **vorläufig**. Bei der Durchsicht sind uns **13
 4. Bestätigung der mehrfach nummerierten Ein- und Ausgangsrechnungen (A2, A3, A6, A10)
 5. Belege für Juni, September und Dezember sowie die übrigen laufenden Kosten (A5)
 6. Klärung des Grundstücks in Musterhausen (A7) und des Fahrzeugs (A9)
-7. Berichtigte Rechnungen von Dietrich Tonexempel (A8) und Holzhandel Spanexempel (A11)
+7. Berichtigte Rechnungen von Dietrich Tonexempel (A8) und Holzhandel Spanexempel (A11), Erklärung zu Rechnung 20JJ03052
 
 Für Rückfragen stehen wir Ihnen jederzeit gern zur Verfügung. Ein kurzer Termin in den nächsten Tagen wäre sinnvoll, insbesondere wegen A1 und A12.
 
