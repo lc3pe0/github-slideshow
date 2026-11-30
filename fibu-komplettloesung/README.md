@@ -17,6 +17,12 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 | `pruefung-rechnungsnummern.md` | Prüfprotokoll: Sind die viermal nummerierten Belege dieselben Rechnungen? Ja, es sind Kopien mit verschobenem Datum, sie sind seit 30.11.2026 als Nullbuchung geführt. |
 | `offene-fragen.md` | **Laufend gepflegt:** offene Mandantenfragen, Fragezeichen in der Lösung, Entscheidungen für den Auftraggeber |
 
+## Präsentation
+
+Foliensatz mit 17 Folien und Sprechernotizen: https://claude.ai/artifact/VnuYSo3kELNxhTQUfyAMXr
+
+Die Folien sind privat und müssen vor dem Workshop über das Share-Menü freigegeben werden. Die Quelldateien liegen unter `praesentation/`.
+
 ## Die acht Zahlen
 
 | # | Größe | Wert |
