@@ -21,7 +21,9 @@ Referenzlösung zur Aufgabe in [`marisudo/2026-dhbw-fibu-workshop`](https://gith
 
 Foliensatz mit 17 Folien und Sprechernotizen: https://claude.ai/artifact/VnuYSo3kELNxhTQUfyAMXr
 
-Die Folien sind privat und müssen vor dem Workshop über das Share-Menü freigegeben werden. Die Quelldateien liegen unter `praesentation/`.
+Kurzfassung für die 5-Minuten-Präsentation (7 Folien, Sprechernotizen mit Zeitmarken): https://claude.ai/artifact/BwR8KQE2nQCs3sHMvj99Cd
+
+Beide Foliensätze sind privat und müssen vor dem Workshop über das Share-Menü freigegeben werden. Die Quelldateien liegen unter `praesentation/` und `praesentation-kurz/`.
 
 ## Die acht Zahlen
 
