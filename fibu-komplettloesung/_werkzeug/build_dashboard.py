@@ -131,6 +131,21 @@ for f in findings:
     f['detail'] = abschnitte.get(nr, {}).get('html', '')
     f['gruppe'] = abschnitte.get(nr, {}).get('gruppe', '')
 
+def tabellen(text):
+    """Markdown-Tabellen als Liste {kopf, zeilen}; jede Zelle als {html, status}."""
+    out, lines, i = [], text.split('\n'), 0
+    while i < len(lines):
+        if lines[i].strip().startswith('|') and i + 1 < len(lines) and re.match(r'^\|?\s*:?-{2,}', lines[i + 1].strip()):
+            kopf = zellen(lines[i]); i += 2; rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                rows.append([{'html': inline(c), 'status': ('ok' if '🟢' in c else 'part' if '🟡' in c else 'open' if '🔴' in c else '')} for c in zellen(lines[i])])
+                i += 1
+            out.append({'kopf': kopf, 'zeilen': rows})
+        else:
+            i += 1
+    return out
+
+
 # Offene Fragen: Tabellen je Abschnitt
 of = lies('offene-fragen.md')
 fragen = {}
@@ -138,9 +153,11 @@ for block in re.split(r'\n(?=## )', of):
     kopf = block.split('\n', 1)[0]
     m = re.match(r'## ([NMLB]) – (.*)', kopf)
     if m:
-        fragen[m.group(1)] = {'titel': m.group(2), 'html': md(block.split('\n', 1)[1])}
+        rumpf = block.split('\n', 1)[1]
+        fragen[m.group(1)] = {'titel': m.group(2), 'html': md(rumpf), 'tabellen': tabellen(rumpf)}
     elif kopf.startswith('## Verlauf'):
-        fragen['V'] = {'titel': 'Verlauf', 'html': md(block.split('\n', 1)[1])}
+        rumpf = block.split('\n', 1)[1]
+        fragen['V'] = {'titel': 'Verlauf', 'html': md(rumpf), 'tabellen': tabellen(rumpf)}
 
 docs = []
 for datei, titel in [('mandantenschreiben.md', 'Mandantenschreiben'), ('kennzahlen.md', 'Kennzahlen'),

@@ -10,7 +10,7 @@
   --bg:#f5f3ee; --surface:#fffdf8; --surface-2:#f0ece3; --ink:#16213a; --ink-2:#5a6072; --rule:#e2ddd2; --grid:#ebe7de;
   --accent:#a8521c; --s1:#257de0; --s2:#f47230;
   --ok:#1e6b34; --ok-bg:#e3f1e6; --part:#7a5a00; --part-bg:#f8eecf; --open:#b3261e; --open-bg:#f8e1de;
-  --neg:#b42324; --seg-1:#257de0; --seg-2:#7a5a00; --seg-3:#f47230; --seg-4:#9aa0ad;
+  --neg:#b42324; --seg-1:#257de0; --seg-2:#7a5a00; --seg-3:#6a4ce2; --seg-4:#9aa0ad; --before:#b7bcc7;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -18,7 +18,7 @@
     --bg:#111318; --surface:#1a1d24; --surface-2:#222632; --ink:#eceef2; --ink-2:#a3a9b6; --rule:#2c313d; --grid:#262a35;
     --accent:#e8955a; --s1:#338ced; --s2:#e76624;
     --ok:#5cc472; --ok-bg:#16301d; --part:#e0b84a; --part-bg:#352b10; --open:#f07a72; --open-bg:#3a1a18;
-    --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#e76624; --seg-4:#6b7180;
+    --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#9887ef; --seg-4:#6b7180; --before:#4a505e;
   }
 }
 :root[data-theme="dark"]{
@@ -26,7 +26,7 @@
   --bg:#111318; --surface:#1a1d24; --surface-2:#222632; --ink:#eceef2; --ink-2:#a3a9b6; --rule:#2c313d; --grid:#262a35;
   --accent:#e8955a; --s1:#338ced; --s2:#e76624;
   --ok:#5cc472; --ok-bg:#16301d; --part:#e0b84a; --part-bg:#352b10; --open:#f07a72; --open-bg:#3a1a18;
-  --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#e76624; --seg-4:#6b7180;
+  --neg:#f07a72; --seg-1:#338ced; --seg-2:#d2a43a; --seg-3:#9887ef; --seg-4:#6b7180; --before:#4a505e;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -124,6 +124,53 @@ tr.sum td{font-weight:650;border-top:2px solid var(--ink-2)}
 .small{font-size:13px}
 .ev .k{font-size:28px;font-weight:700;color:var(--accent);line-height:1.1}
 footer{color:var(--ink-2);font-size:12px;padding:24px 0}
+section.panel.on{animation:fadeUp .35s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.card{transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--ink-2) 40%,var(--rule))}
+.qcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qc{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-left:5px solid var(--rule)}
+.qc.s-ok{border-left-color:var(--ok)}.qc.s-part{border-left-color:var(--part)}.qc.s-open{border-left-color:var(--open)}
+.qc .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qc .id{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.qc .q{font-weight:650;font-size:15px;line-height:1.35}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.flow b{background:var(--surface-2);color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:600}
+.flow .ar{opacity:.6}
+.qf{font-size:14px;color:var(--ink-2)}
+.qf .lab{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin-bottom:2px}
+.qf .txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qc.open-full .qf .txt{display:block;-webkit-line-clamp:unset}
+.more{align-self:flex-start;background:none;border:0;color:var(--s1);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.qsec{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+.qsec h3{margin:0;font-size:17px}
+.tl{position:relative;margin:8px 0 0;padding-left:22px}
+.tl::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--rule)}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it::before{content:"";position:absolute;left:-20px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl .dt{font-size:12px;font-weight:700;color:var(--accent)}
+.tl .tx{font-size:14px;color:var(--ink-2)}
+.vn{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:24px;align-items:center}
+.vn .delta{font-size:44px;font-weight:700;color:var(--ok);line-height:1.05}
+.vrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.vrow .nm{font-weight:600;font-size:14px}
+.vbars{display:flex;flex-direction:column;gap:4px}
+.vb{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.vb span.b{height:16px;border-radius:0 4px 4px 0;display:inline-block;transform-origin:left;animation:grow .7s ease-out both}
+@keyframes grow{from{transform:scaleX(0)}}
+.vb .w{color:var(--ink-2);white-space:nowrap}
+.pbtn{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.pbtn:hover{opacity:.9}
+.hud{display:none;position:fixed;right:16px;bottom:16px;z-index:20;background:var(--ink);color:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hud button{background:none;border:0;color:inherit;font:inherit;font-size:18px;cursor:pointer;padding:0 4px}
+body.present header.top,body.present footer{display:none}
+body.present .hud{display:flex}
+body.present main{zoom:1.32;padding-top:18px}
+body.present nav.tabs button{font-size:17px;padding:14px 16px 11px}
+body.present .wrap{max-width:1500px}
+body.present .lead{max-width:1100px}
+@media (max-width:860px){.qcards{grid-template-columns:minmax(0,1fr)}.vn{grid-template-columns:minmax(0,1fr)}.vrow{grid-template-columns:minmax(0,1fr)}body.present main{zoom:1}}
+@media (prefers-reduced-motion:reduce){section.panel.on,.vb span.b{animation:none}}
 @media (max-width:860px){
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g3,.g2,.hero,.docs{grid-template-columns:minmax(0,1fr)}
@@ -140,9 +187,10 @@ footer{color:var(--ink-2);font-size:12px;padding:24px 0}
     <h1>FIBU 2026 · Muster zu Testzwecken GmbH</h1>
     <p class="sub">Küchen- und Möbelschreinerei · 271 Belege · vorläufige Buchführung, Stand 30.11.2026 · Workshop DHBW Villingen-Schwenningen</p>
   </div>
-  <button class="btn" id="themeBtn" type="button">Hell / Dunkel</button>
+  <div style="display:flex;gap:8px"><button class="btn pbtn" id="presBtn" type="button">▶ Präsentieren</button><button class="btn" id="themeBtn" type="button">Hell / Dunkel</button></div>
 </header>
 </div>
+<div class="hud" id="hud" aria-live="polite"><button type="button" id="hPrev" aria-label="Vorheriger Bereich">←</button><span id="hPos"></span><button type="button" id="hNext" aria-label="Nächster Bereich">→</button><button type="button" id="hExit" aria-label="Präsentation beenden" style="font-size:14px">✕ Esc</button></div>
 <nav class="tabs" aria-label="Bereiche"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <div class="wrap"><main>
 
@@ -230,6 +278,11 @@ footer{color:var(--ink-2);font-size:12px;padding:24px 0}
     <div class="card"><h3>Wie gebucht</h3><p class="muted" style="margin:0">Regel <code>AR-KOPIE</code> / <code>ER-KOPIE</code>: Nullbuchung mit Verweis auf die Originaldatei, Status „beanstandet“. Jeder Beleg bleibt im Journal auffindbar (Belegprinzip), ohne Ergebnis oder Umsatzsteuer zu verfälschen. Entscheidung N2 des Auftraggebers.</p></div>
     <div class="card"><h3>Restrisiko</h3><p class="muted" style="margin:0">Wurden die 66 eigenen Kopien an Kunden verschickt, schuldet die GmbH die ausgewiesene Steuer trotzdem: bis zu <strong>8.852,25 €</strong> nach § 14c Abs. 2 UStG. Aus der Erstattung würde dann eine Zahllast von 3.706,41 €.</p></div>
   </div>
+  <div class="card mt vn">
+    <div><div class="muted small">Wirkung der Prüfung auf das Ergebnis</div><div class="delta" id="vnDelta"></div><p class="muted" style="margin:6px 0 0">Verlust halbiert: von <strong>−95.460,92 €</strong> (ungeprüft durchgebucht) auf <strong id="vnNach"></strong>.</p>
+    <div class="legend mt"><span><i style="background:var(--before)"></i>ungeprüft</span><span><i style="background:var(--s1)"></i>nach Prüfung</span></div></div>
+    <div id="vnChart" role="img" aria-label="Vergleich ungeprüft und nach Prüfung"></div>
+  </div>
   <div class="card mt"><h3>Kopien je Aussteller</h3><div class="chart" id="cKopien"></div><p class="muted small">Zählung aus dem Journal (Regeln AR-KOPIE / ER-KOPIE).</p></div>
 </section>
 
@@ -246,8 +299,13 @@ footer{color:var(--ink-2);font-size:12px;padding:24px 0}
   <h2>Offene Fragen – wie wir damit umgegangen sind</h2>
   <p class="lead">Grundsatz: fragen, nicht raten. Jede Unsicherheit wurde notiert und auf einem von drei Wegen aufgelöst – Entscheidung des Auftraggebers, eigene Prüfung in Dokumenten und Quellen, oder Rückfrage an den Mandanten. Antwort, Begründung und Datum stehen im Verlauf.</p>
   <div class="grid g4" id="qStats"></div>
-  <div class="chips mt" id="qChips"></div>
-  <div id="qBody" class="doc" style="max-width:none"></div>
+  <div class="filters mt" style="justify-content:space-between">
+    <div class="chips" id="qChips" style="margin:0"></div>
+    <div class="chips" id="qView" style="margin:0"></div>
+  </div>
+  <div id="qCards"></div>
+  <div id="qBody" class="doc" style="max-width:none" hidden></div>
+  <div class="card mt2"><h3>Verlauf: wann was entschieden wurde</h3><div class="tl" id="qTl"></div></div>
 </section>
 
 <!-- JOURNAL -->
@@ -424,14 +482,54 @@ document.getElementById('finds').addEventListener('click',e=>{const b=e.target.c
 
 /* ---------- Offene Fragen ---------- */
 (function(){
-  const F=D.fragen,body=document.getElementById('qBody');
+  const F=D.fragen,body=document.getElementById('qBody'),cards=document.getElementById('qCards');
   body.innerHTML=['N','M','L','B','V'].filter(x=>F[x]).map(x=>`<div class="card mt" data-q="${x}"><h2>${x==='V'?'':x+' · '}${esc(F[x].titel)}</h2>${F[x].html}</div>`).join('');
-  const cnt=q=>{const c=body.querySelector(`[data-q="${q}"]`);if(!c)return{ok:0,part:0,open:0};const rows=[...c.querySelectorAll('tbody tr')];const r={ok:0,part:0,open:0};rows.forEach(tr=>{const s=tr.querySelector('.st');if(s)r[s.className.match(/st-(\w+)/)[1]]++;});return r;};
-  const lab={N:'Entscheidungen',M:'Mandantenfragen',L:'Eigene Fragezeichen',B:'Buchungsstand: Vorgänge'};
-  document.getElementById('qStats').innerHTML=['N','L','M','B'].map(q=>{const c=cnt(q),t=c.ok+c.part+c.open;return `<div class="card kpi"><div class="l">${q} · ${lab[q]}</div><div class="v">${c.ok+c.part} / ${t}</div><div class="n">beantwortet: ${c.ok} ganz, ${c.part} teilweise · ${c.open} nur durch Mandant/Unterlagen</div></div>`;}).join('');
-  const chips=document.getElementById('qChips');let cur='';
-  [['','Alle Zeilen'],['open','Nur offen'],['part','Nur teilweise'],['ok','Nur erledigt']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.setAttribute('aria-pressed',v===cur);
-    b.addEventListener('click',()=>{cur=v;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===b));body.querySelectorAll('[data-q] tbody tr').forEach(tr=>{const s=tr.querySelector('.st');tr.style.display=!cur||(s&&s.classList.contains('st-'+cur))?'':'none';});});chips.appendChild(b);});
+  const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim();};
+  const WEG={N:'Entschieden vom Auftraggeber',L:'Selbst geprüft',M:'Selbst geprüft + Rückfrage',B:'Wartet auf Unterlagen'};
+  const FELD={N:[[2,'Entscheidung & Begründung']],L:[[2,'Antwort & Umgang']],M:[[2,'Was die Unterlagen zeigen'],[3,'Offen beim Mandanten']],B:[[2,'Fehlende Grundlage']]};
+  const TITEL={N:'Entscheidungen des Auftraggebers',L:'Fragezeichen in unserer Lösung',M:'Fragen an den Mandanten',B:'Noch nicht buchbare Vorgänge'};
+  const SL={ok:'erledigt',part:'teilweise',open:'offen'};
+  const items=[];
+  ['N','L','M','B'].forEach(sec=>{if(!F[sec])return;const t=F[sec].tabellen.find(t=>t.kopf[0]==='#'&&t.kopf[t.kopf.length-1]==='Status');if(!t)return;
+    t.zeilen.forEach(r=>{const stc=r[r.length-1].status||'ok';items.push({sec,id:strip(r[0].html),q:r[1].html,st:stc,f:FELD[sec].map(([i,l])=>[l,r[i]?r[i].html:''])});});});
+  let fSt='',fSec='';
+  function weg(it){if(it.sec==='B')return it.st==='ok'?'Entfällt':'Wartet auf Unterlagen';if(it.sec==='M')return it.st==='ok'?'Selbst geklärt':it.st==='part'?'Selbst geprüft, Rest beim Mandanten':'Nur der Mandant kann antworten';return WEG[it.sec];}
+  function draw(){
+    const vis=items.filter(it=>(!fSt||it.st===fSt)&&(!fSec||it.sec===fSec));
+    cards.innerHTML=['N','L','M','B'].map(sec=>{const L=vis.filter(i=>i.sec===sec);if(!L.length)return'';
+      return `<div class="qsec"><h3>${sec} · ${TITEL[sec]}</h3><span class="muted small">${L.length} Punkte</span></div><div class="qcards">`+L.map(it=>`<div class="qc s-${it.st}">
+        <div class="top"><div><div class="id">${esc(it.id)}</div><div class="q">${it.q}</div></div><span class="st st-${it.st}">${SL[it.st]}</span></div>
+        <div class="flow"><b>Frage</b><span class="ar">→</span><b>${weg(it)}</b><span class="ar">→</span><b>${it.st==='ok'?'Beantwortet':it.st==='part'?'Teilweise beantwortet':'Offen'}</b></div>
+        ${it.f.filter(x=>strip(x[1])&&strip(x[1])!=='–').map(x=>`<div class="qf"><span class="lab">${x[0]}</span><div class="txt">${x[1].replace(/<span class="st[^>]*>[^<]*<\/span>/g,'')}</div></div>`).join('')}
+        <button class="more" type="button">Ganzen Text zeigen</button></div>`).join('')+'</div>';}).join('')||'<p class="muted">Keine Punkte mit diesem Filter.</p>';
+    cards.querySelectorAll('.qc').forEach(c=>{const b=c.querySelector('.more');const t=[...c.querySelectorAll('.txt')];if(!t.some(x=>x.scrollHeight>x.clientHeight+2))b.remove();});
+  }
+  cards.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const c=b.closest('.qc');c.classList.toggle('open-full');b.textContent=c.classList.contains('open-full')?'Weniger zeigen':'Ganzen Text zeigen';});
+  const lab={N:'Entscheidungen',L:'Eigene Fragezeichen',M:'Mandantenfragen',B:'Buchungsstand: Vorgänge'};
+  document.getElementById('qStats').innerHTML=['N','L','M','B'].map(q=>{const L=items.filter(i=>i.sec===q),ok=L.filter(i=>i.st==='ok').length,pt=L.filter(i=>i.st==='part').length,op=L.length-ok-pt;
+    return `<div class="card kpi" style="cursor:pointer" data-sec="${q}"><div class="l">${q} · ${lab[q]}</div><div class="v">${ok+pt} / ${L.length}</div><div class="n">beantwortet: ${ok} ganz, ${pt} teilweise · ${op} nur durch Mandant/Unterlagen</div></div>`;}).join('');
+  document.getElementById('qStats').addEventListener('click',e=>{const c=e.target.closest('[data-sec]');if(!c)return;fSec=fSec===c.dataset.sec?'':c.dataset.sec;[...document.querySelectorAll('#qStats [data-sec]')].forEach(x=>x.style.borderColor=x.dataset.sec===fSec?'var(--accent)':'');draw();});
+  const chips=document.getElementById('qChips');
+  [['','Alle'],['open','● offen'],['part','◐ teilweise'],['ok','✓ erledigt']].forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l+' ('+(v?items.filter(i=>i.st===v).length:items.length)+')';b.setAttribute('aria-pressed',v===fSt);
+    b.addEventListener('click',()=>{fSt=v;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});chips.appendChild(b);});
+  const vw=document.getElementById('qView');
+  [['k','Karten'],['t','Tabellen']].forEach(([v,l],i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.setAttribute('aria-pressed',i===0);
+    b.addEventListener('click',()=>{[...vw.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cards.hidden=v!=='k';body.hidden=v!=='t';chips.style.visibility=v==='k'?'visible':'hidden';});vw.appendChild(b);});
+  const V=F.V&&F.V.tabellen[0];
+  document.getElementById('qTl').innerHTML=V?V.zeilen.map(r=>`<div class="it"><div class="dt">${r[0].html}</div><div class="tx">${r[1].html}</div></div>`).join(''):'';
+  draw();
+})();
+
+/* ---------- Vorher/Nachher ---------- */
+(function(){
+  const rows=[['Umsatzerlöse',91860.58,n(Z.umsatz)],['Materialaufwand',165564.29,n(Z.material)],['USt-Zahllast',-14691.21,n(Z.zahllast)],['Ergebnis',-95460.92,n(Z.ergebnis)],['Eigenkapital',-55460.92,40000+n(Z.ergebnis)]];
+  document.getElementById('vnDelta').textContent='+'+eur(n(Z.ergebnis)+95460.92,0).replace('-','−');
+  document.getElementById('vnNach').textContent=eur(n(Z.ergebnis));
+  document.getElementById('vnChart').innerHTML=rows.map(([nm,a,b])=>{const m=Math.max(Math.abs(a),Math.abs(b));
+    return `<div class="vrow"><div class="nm">${nm}</div><div class="vbars">
+      <div class="vb"><span class="b" style="width:${(Math.abs(a)/m*70).toFixed(1)}%;background:var(--before)"></span><span class="w">${eur(a,0)}</span></div>
+      <div class="vb"><span class="b" style="width:${(Math.abs(b)/m*70).toFixed(1)}%;background:var(--s1);animation-delay:.15s"></span><span class="w"><strong style="color:var(--ink)">${eur(b,0)}</strong></span></div></div></div>`;}).join('')
+    +'<p class="muted small" style="margin:0">Balkenlänge = Betrag; Vorzeichen in der Zahl. Je Zeile eigener Maßstab.</p>';
 })();
 
 /* ---------- Journal ---------- */
@@ -466,6 +564,23 @@ document.getElementById('finds').addEventListener('click',e=>{const b=e.target.c
 (function(){const L=document.getElementById('docList'),V=document.getElementById('docView');
   D.docs.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.titel;b.addEventListener('click',()=>{V.innerHTML=d.html;[...L.children].forEach(x=>x.setAttribute('aria-current',x===b));});L.appendChild(b);if(i===0)b.click();});})();
 
+/* ---------- Präsentationsmodus ---------- */
+(function(){
+  const ids=panels.map(p=>p.id),pos=document.getElementById('hPos');
+  const cur=()=>ids.findIndex(id=>document.getElementById(id).classList.contains('on'));
+  const upd=()=>{pos.textContent=`${cur()+1} / ${ids.length} · ${panels[cur()].dataset.tab.replace('&amp;','&')}`;};
+  const go=d=>{const i=Math.min(ids.length-1,Math.max(0,cur()+d));show(ids[i]);upd();};
+  function on(){document.body.classList.add('present');upd();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+  function off(){document.body.classList.remove('present');try{document.fullscreenElement&&document.exitFullscreen();}catch(e){}}
+  document.getElementById('presBtn').addEventListener('click',on);
+  document.getElementById('hExit').addEventListener('click',off);
+  document.getElementById('hPrev').addEventListener('click',()=>go(-1));
+  document.getElementById('hNext').addEventListener('click',()=>go(1));
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('present');});
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){go(1);e.preventDefault();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(-1);e.preventDefault();}else if(e.key==='Escape')off();});
+  tabs.addEventListener('click',()=>setTimeout(upd,0));
+})();
 /* ---------- Theme ---------- */
 document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';});
 </script>
